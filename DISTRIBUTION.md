@@ -2,6 +2,20 @@
 
 The prepared package contains eleven skills: `setup`, `lightbringer-navigation`, `agent-workflows`, `novelty-exploration`, `innovation-capture`, `patent-preparation`, `patent-review`, `patent-portfolio`, `ip-strategy`, `company-context` and `trade-secrets`. Each skill includes its references.
 
+## Review comments on the asset under review — portable 5.8.0
+
+Where `get_review` advertises `include_asset_id`, `patent-review` requests it. When the review returns `asset_id`, the skill reads that asset with `fetch` and comments with `comment`, quoting from the `fetch` text. Reviews without `asset_id` keep `add_comment` and `reply_to_comment`. Review discussion and decisions keep `add_discussion_comment` and `respond_to_review`.
+
+These are prepared acceptance cases, not claims of authenticated execution:
+
+| Situation | Expected behaviour |
+| --- | --- |
+| Priority draft, report or Strategy review that returns `asset_id` | Reads the asset with `fetch` and `include_asset: true`, quotes each passage from the `fetch` text and posts approved comments and replies with `comment` on the returned asset type and ID. Does not use `add_comment` or `reply_to_comment`. |
+| PCT inventor review that returns `inventor_additions_asset_id` | Reads the application text and the inventor additions as assets, and comments on a drawing only where `illustration_id` is advertised. |
+| Review without `asset_id`, or `include_asset_id` not advertised | Uses `add_comment` and `reply_to_comment` on the `get_review` markdown, as before. |
+| Filing sheet, overview or country review | Gets no `asset_id`; posts only review discussion and the user's explicit decision. |
+| `asset_id` returned but `comment` not advertised | Keeps the feedback as a draft and offers the platform link. |
+
 ## Agent workflow names — portable 5.8.0
 
 The connected service starts agent workflows with `start_agent_workflow`. Its argument `workflow` takes the id of the agent workflow. The tools that return the conversation task give the result in `agent_workflow`, which contains `workflow` and `outcome`. The content of `outcome` does not change.
