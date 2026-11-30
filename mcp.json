@@ -3,7 +3,10 @@
   "mcpServers": {
     "lightbringer": {
       "type": "streamable-http",
-      "url": "https://mcp.lightbringer.com/mcp"
+      "url": "https://mcp.lightbringer.com/mcp",
+      "headers": {
+        "X-Lightbringer-Plugin": "agent-plugin"
+      }
     }
   }
 }
