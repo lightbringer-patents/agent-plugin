@@ -25,6 +25,12 @@ class AgentWorkflowNamingTests(unittest.TestCase):
                 self.assertIsNone(re.search(r"journey", text, re.IGNORECASE), name)
                 self.assertNotRegex(text, r"\bworkflow skills?\b", name)
 
+    def test_listing_and_host_files_do_not_use_the_retired_names(self):
+        for name in ("README.md", "plugin.json", ".antigravity-plugin/plugin.json", ".antigravity-plugin/README.md"):
+            text = (ROOT / name).read_text()
+            self.assertIsNone(re.search(r"journey", text, re.IGNORECASE), name)
+            self.assertNotRegex(text, r"\bworkflow skills?\b", name)
+
 
 if __name__ == "__main__":
     unittest.main()

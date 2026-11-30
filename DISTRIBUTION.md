@@ -6,9 +6,9 @@ The prepared package contains eleven skills: `setup`, `lightbringer-navigation`,
 
 The connected service starts agent workflows with `start_agent_workflow`. Its argument `workflow` takes the id of the agent workflow. The tools that return the conversation task give the result in `agent_workflow`, which contains `workflow` and `outcome`. The content of `outcome` does not change.
 
-In 5.8.0, the skill `journeys` has the new name `agent-workflows`. Hosts show it as `agent-workflows`, for example `/lightbringer:agent-workflows` in Claude Code. All skills use the new tool, argument and field names. The skills call host skills "skills". The steps of the skills do not change. The OpenAI listing text and one review case also say "skill" where they said "workflow".
+In 5.8.0, the skill `journeys` has the new name `agent-workflows`, for example `/lightbringer:agent-workflows` in Claude Code. All skills use the new tool, argument and field names. All skills now use the word "skill" for a host skill. The steps of the skills do not change. The OpenAI listing text and one review case also say "skill" where they said "workflow".
 
-Caution: 5.8.0 needs a connected service that offers `start_agent_workflow`. Publish it only when the production service offers that tool. Earlier packages call `start_journey` and read `journey.outcome`. Tell users to update the package.
+Caution: publish 5.8.0 only when the production service offers `start_agent_workflow`. Without that tool, 5.8.0 starts no agent workflow and continues with the other skills. Earlier packages look only for `start_journey` and read `journey.outcome`. When the service does not offer `start_journey`, they start no agent workflow and use direct authoring, and the user is not told. Tell users to update the package.
 
 Release preparation replaces `skills/` in claude-plugin with a copy of this tree, so the Claude package gets the renamed folder without a manual edit. The Claude package metadata is separate. Make sure that the Claude release changes these items:
 

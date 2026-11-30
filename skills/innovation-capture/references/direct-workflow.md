@@ -44,7 +44,7 @@ For shared asset reads, use `fetch(include_asset: true)` when advertised. Keep i
 
 An innovation's `contributors` is the complete list of display names. When an update changes it, send every name from the fetched state that should stay, because omitted names are removed; keep a name unless the user asks to remove it. Listing a contributor is credit only: it grants no access and invites nobody. Use the invitation guidance below when someone needs access.
 
-The sequence below uses the shared asset tools. It does not override an advertised innovation workflow. For requested drafting from a saved innovation, continue with `patent-preparation`; saving an innovation alone does not start that work.
+The sequence below uses the shared asset tools. It does not override an advertised invention-capture agent workflow. For requested drafting from a saved innovation, continue with `patent-preparation`; saving an innovation alone does not start that work.
 
 ## Match, register or enrich
 
