@@ -56,7 +56,7 @@ Discover the tools and schemas in the current connection before offering actions
 
 Use supplied evidence and the shared brief from `get_company_context` for company background; use startup context or `whoami` for identity. Do not repeatedly fetch absent optional fields. Read application-region metadata through `search` and `fetch` for filing context, keeping recorded region, planned first filing and home country distinct. For a focused patent-text question, use the selected sections and pagination described in the `patent-portfolio` skill's portfolio retrieval guide; use unfiltered reads when family or part metadata is needed.
 
-Related skills are conditional handoffs, not prerequisites for strategy discussion: use the `innovation-capture` skill for separately authorised innovation capture or updates, the `patent-portfolio` skill for portfolio work or authorised imports, and the `patent-preparation` skill only for an explicit preparation request. If a related skill is not installed, use the available tool guidance; if its required tools are missing, explain the blocked action. A strategy save does not execute these workflows. Publication supplies context to existing competitor monitoring; no monitoring-configuration tool or skill is implied.
+Related skills are conditional handoffs, not prerequisites for strategy discussion: use the `innovation-capture` skill for separately authorised innovation capture or updates, the `patent-portfolio` skill for portfolio work or authorised imports, and the `patent-preparation` skill only for an explicit preparation request. If a related skill is not installed, use the available tool guidance; if its required tools are missing, explain the blocked action. A strategy save does not execute these skills. Publication supplies context to existing competitor monitoring; no monitoring-configuration tool or skill is implied.
 
 ## Resolve the intended record
 
@@ -100,7 +100,7 @@ If required tools or permissions are missing, explain the blocked action and ret
 
 Writing an action into Markdown does not execute it. Do not infer tools for strategy feedback, automated portfolio analysis, jurisdictional coverage assessments, professional-service milestones or monitoring configuration from a related tool name.
 
-When the user separately requests innovation registration, patent imports, filing preparation or formal review responses, use the appropriate installed workflow or the connected tool guidance. Keep strategy authorship, automated findings, professional work and actual record changes distinct in the result.
+When the user separately requests innovation registration, patent imports, filing preparation or formal review responses, use the appropriate installed skill or the connected tool guidance. Keep strategy authorship, automated findings, professional work and actual record changes distinct in the result.
 
 ## Company context
 

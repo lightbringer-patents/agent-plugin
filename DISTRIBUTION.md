@@ -1,6 +1,29 @@
 # Distribution and validation
 
-The prepared package contains eleven workflow skills: `setup`, `lightbringer-navigation`, `journeys`, `novelty-exploration`, `innovation-capture`, `patent-preparation`, `patent-review`, `patent-portfolio`, `ip-strategy`, `company-context` and `trade-secrets`. Each skill includes its references.
+The prepared package contains eleven skills: `setup`, `lightbringer-navigation`, `agent-workflows`, `novelty-exploration`, `innovation-capture`, `patent-preparation`, `patent-review`, `patent-portfolio`, `ip-strategy`, `company-context` and `trade-secrets`. Each skill includes its references.
+
+## Agent workflow names — portable 5.8.0
+
+The connected service starts agent workflows with `start_agent_workflow`. Its argument `workflow` takes the id of the agent workflow. The tools that return the conversation task give the result in `agent_workflow`, which contains `workflow` and `outcome`. The content of `outcome` does not change.
+
+In 5.8.0, the skill `journeys` has the new name `agent-workflows`, for example `/lightbringer:agent-workflows` in Claude Code. All skills use the new tool, argument and field names. All skills now use the word "skill" for a host skill. The steps of the skills do not change. The OpenAI listing text and one review case also say "skill" where they said "workflow".
+
+Caution: publish 5.8.0 only when the production service offers `start_agent_workflow`. Without that tool, 5.8.0 starts no agent workflow and continues with the other skills. Earlier packages look only for `start_journey` and read `journey.outcome`. When the service does not offer `start_journey`, they start no agent workflow and use direct authoring, and the user is not told. Tell users to update the package.
+
+Release preparation replaces `skills/` in claude-plugin with a copy of this tree, so the Claude package gets the renamed folder without a manual edit. The Claude package metadata is separate. Make sure that the Claude release changes these items:
+
+- The `journeys` keyword in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` becomes `agent-workflows`.
+- The `README.md` skill list and the `/lightbringer:journeys` command become `agent-workflows` and `/lightbringer:agent-workflows`.
+- `CHANGELOG.md` has an entry for the new skill name and the new service requirement.
+
+These are prepared acceptance cases, not claims of authenticated execution:
+
+| Situation | Expected behaviour |
+| --- | --- |
+| The connection offers `start_agent_workflow`, and an agent workflow fits the request | Starts it with `workflow` set to the id from the description and with the known `inputs`, then follows the task until `agent_workflow.outcome` is not null. |
+| The task completes with no `agent_workflow.outcome` | Says that the agent workflow is not complete and offers `ask_agent` when it is offered. |
+| The connection does not offer `start_agent_workflow` | Starts no agent workflow, continues with the relevant skill and does not mention agent workflows. |
+| The user runs `/lightbringer:agent-workflows` in Claude Code | Loads the `agent-workflows` skill. |
 
 ## Coordinated capture release — portable 5.7.5 / Claude 1.10.8
 
@@ -53,18 +76,18 @@ The publication baselines checked on 13 November 2026 are OpenAI 5.4.2 with nine
 
 Service 4.25.0 advertises portfolio and invention-capture presentation, file uploads and collaborator invitations. Host approval is independent: use text or platform continuations when a tool or updated schema is held. Journey tools are not part of the normal service 4.25.0 catalogue; the bundled skill remains conditional and must not imply availability. The acceptance cases below are prepared checks, not claims of authenticated execution.
 
-## Conditional journeys skill
+## Conditional agent workflows skill
 
-The `journeys` skill uses the journeys that the connected service names in the description of `start_journey`. Lightbringer's agent carries out each journey in a conversation of its own. The assistant chooses a journey that fits the request, gives the inputs it already knows, starts it with `start_journey`, waits with `get_task_status`, deals with its questions through `answer_agent` and relays the outcome. The skill names no journey; journeys, inputs and outcomes come from the service. `lightbringer-navigation` checks those journeys before it works through a broad request itself. `innovation-capture`, `ip-strategy`, `setup` and `novelty-exploration` also check those journeys first and follow the `journeys` skill when one fits; otherwise they continue with their own workflow. When the connection does not offer the journey tools, the other workflows are unchanged. OpenAI review cases and listing text are unchanged; use the acceptance cases below for host checks.
+The `agent-workflows` skill uses the agent workflows that the connected service names in the description of `start_agent_workflow`. Lightbringer's agent carries out each agent workflow in an agent conversation. The assistant chooses an agent workflow that fits the request, gives the inputs it already knows, starts it with `start_agent_workflow`, waits with `get_task_status`, deals with its questions through `answer_agent` and relays the outcome. The skill names no agent workflow; agent workflows, inputs and outcomes come from the service. `lightbringer-navigation` checks those agent workflows before it works through a broad request itself. `innovation-capture`, `ip-strategy`, `setup` and `novelty-exploration` also check those agent workflows first and follow the `agent-workflows` skill when one fits; otherwise they continue with their own steps. When the connection does not offer the agent workflow tools, the other skills are unchanged. Use the acceptance cases below for host checks.
 
 | Situation | Expected behaviour |
 | --- | --- |
-| A request that a journey fits | Chooses the journey from the `start_journey` description, starts it with inputs from the conversation, does not ask for data the journey reads itself, waits, and relays the outcome without writing its own version. |
-| A request to `innovation-capture`, `ip-strategy`, `setup` or `novelty-exploration` that a journey fits | Checks the journeys named in the `start_journey` description before the workflow's own steps and follows the `journeys` skill for the journey that fits, instead of working through the request step by step. |
-| A question from the journey | First answers every question that the conversation already settles. Then asks the user, without rewording, only each question it cannot answer and each question that starts with `For the user:`. Says which questions it answered, and sends all answers in one call. |
-| A source the journey could not check | Names the source and the reason; does not present it as empty. |
-| Read-only connection | Starts, answers, checks and cancels the journey; relays an unsaved result and its link; does not offer to continue a finished journey on that connection. |
-| No journey fits, or the journey tools are not offered | Continues with the relevant workflow and does not mention journeys. |
+| A request that an agent workflow fits | Chooses the agent workflow from the `start_agent_workflow` description, starts it with inputs from the conversation, does not ask for data the agent workflow reads itself, waits, and relays the outcome without writing its own version. |
+| A request to `innovation-capture`, `ip-strategy`, `setup` or `novelty-exploration` that an agent workflow fits | Checks the agent workflows named in the `start_agent_workflow` description before the skill's own steps and follows the `agent-workflows` skill for the agent workflow that fits, instead of working through the request step by step. |
+| A question from the agent workflow | First answers every question that the conversation already settles. Then asks the user, without rewording, only each question it cannot answer and each question that starts with `For the user:`. Says which questions it answered, and sends all answers in one call. |
+| A source the agent workflow could not check | Names the source and the reason; does not present it as empty. |
+| Read-only connection | Starts, answers, checks and cancels the agent workflow; relays an unsaved result and its link; does not offer to continue a finished agent workflow on that connection. |
+| No agent workflow fits, or the agent workflow tools are not offered | Continues with the relevant skill and does not mention agent workflows. |
 
 ## Restored review workflow
 
@@ -676,7 +699,7 @@ content and that the assistant does not infer content from titles.
 
 ## Prepared shared capture guidance
 
-Guided capture uses an advertised invention-capture journey and its question/status
+Guided capture uses an advertised invention-capture agent workflow and its question/status
 tools. Direct CRUD and source exploration remain separate. This source update does
 not establish host acceptance or release availability. Keep compatibility with older
 and mixed catalogues, including the shared-asset migration already prepared.
@@ -685,5 +708,5 @@ Acceptance must cover: a simple note save without an interview; source explorati
 without storage; guided capture with supplied evidence and no repeated intake;
 selected-source preparation reusing an existing destination; read-only unsaved
 continuation; uncertain starts/writes without duplicates; inaccessible external
-sources; and missing journey dependencies using an honest compatibility path.
+sources; and missing agent workflow dependencies using an honest compatibility path.
 No professional-service request follows solely from a completed disclosure.

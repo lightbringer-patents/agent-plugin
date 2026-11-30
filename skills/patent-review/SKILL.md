@@ -1,6 +1,6 @@
 ---
 name: patent-review
-description: Help the user read and respond to Lightbringer Strategy, report, patent-draft and validation reviews. Use for review instructions, attorney redlines, proposed amendments, document comments, review discussion, validation country selection and explicit approve/request-changes responses. Innovation capture and requests to start patent preparation are separate workflows.
+description: Help the user read and respond to Lightbringer Strategy, report, patent-draft and validation reviews. Use for review instructions, attorney redlines, proposed amendments, document comments, review discussion, validation country selection and explicit approve/request-changes responses. Innovation capture and requests to start patent preparation are separate skills.
 ---
 
 # Patent review

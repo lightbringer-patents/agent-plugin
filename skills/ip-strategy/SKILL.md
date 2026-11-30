@@ -1,6 +1,6 @@
 ---
 name: ip-strategy
-description: Build, review and update an actionable IP strategy in Lightbringer through MCP. Use for company, product or technology strategies, protection priorities, portfolio decisions and revising a saved Strategy. Innovation registration, patent imports, filing requests and formal document-review responses are separate workflows.
+description: Build, review and update an actionable IP strategy in Lightbringer through MCP. Use for company, product or technology strategies, protection priorities, portfolio decisions and revising a saved Strategy. Innovation registration, patent imports, filing requests and formal document-review responses are separate skills.
 ---
 
 # IP strategy
@@ -9,7 +9,7 @@ Help the user see what matters to their organisation, what protects it today and
 
 Read the [strategy playbook](references/strategy-playbook.md) when developing or assessing the direction. Read the [MCP workflow](references/mcp-workflow.md) for tool and skill dependencies before capture or proposing a saved Strategy.
 
-When the connection offers `start_journey`, check the journeys that it names first. If one fits the user's goal, follow the `journeys` skill when it is installed. Otherwise continue with this workflow and do not mention journeys.
+When the connection offers `start_agent_workflow`, check the agent workflows that it names first. If one fits the user's goal, follow the `agent-workflows` skill when it is installed. Otherwise continue with this skill and do not mention agent workflows.
 
 ## Establish the brief and available context
 
@@ -27,7 +27,7 @@ Before asking the user to repeat background, read their supplied material and re
 
 When establishing how a new Strategy relates to existing work, discover candidates with `search` filtered to `strategy` without topic keywords, then read the relevant records. Follow pagination as needed for the scope you describe. Keyword searches can narrow a known set, but an empty keyword result does not establish that no related Strategy exists. If the user supplied a record ID, fetch it directly. Describe retrieval limits rather than expanding an empty result into a claim about the whole workspace.
 
-Use existing patent records relevant to the decision, and recommend importing missing records when they would materially improve the analysis. A first plan can identify the evidence to gather without waiting for a complete portfolio import. Distinguish user-reported assets from verified saved records and limit conclusions accordingly. Use the `patent-portfolio` workflow or connected import guidance for authorised imports; deeper coverage or portfolio recommendations need substantive evidence. Importing records is separate from engaging Lightbringer to manage the portfolio.
+Use existing patent records relevant to the decision, and recommend importing missing records when they would materially improve the analysis. A first plan can identify the evidence to gather without waiting for a complete portfolio import. Distinguish user-reported assets from verified saved records and limit conclusions accordingly. Use the `patent-portfolio` skill or connected import guidance for authorised imports; deeper coverage or portfolio recommendations need substantive evidence. Importing records is separate from engaging Lightbringer to manage the portfolio.
 
 Distinguish adopted direction, draft recommendations, recorded facts and assumptions. Publication status alone does not establish that every recommendation has been approved. Identify source limits and conflicting evidence rather than quietly choosing the version that supports a preferred conclusion.
 

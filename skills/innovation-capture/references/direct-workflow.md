@@ -1,6 +1,6 @@
 # Direct innovation workflow
 
-Read this for lightweight idea saves, direct record work, or direct disclosure authoring when the user prefers the current assistant or the capture journey is unavailable. The main skill chooses the intended result first; guided disclosure capture follows its capture-handoff reference.
+Read this for lightweight idea saves, direct record work, or direct disclosure authoring when the user prefers the current assistant or the capture agent workflow is unavailable. The main skill chooses the intended result first; guided disclosure capture follows its capture-handoff reference.
 
 ## Scope and context
 
@@ -21,7 +21,7 @@ Use the person’s own words for their idea. Call the saved note an innovation a
 For a rough idea, start with the next useful question in ordinary language, usually about how the proposed solution works. Build on the answer instead of presenting a multi-topic intake checklist. Reuse facts already supplied, including who came up with the idea; ask for clarification only where the meaning or attribution is unclear. Bring up other relevant gaps naturally as the conversation develops. Unknown details can stay open and should not turn a simple save into a complete disclosure interview.
 
 - **Lightweight idea save:** use the `innovation` asset schema, retaining unknowns. Do not retrieve `get_innovation_template` or apply disclosure readiness criteria to an ordinary idea save.
-- **Direct invention disclosure authoring:** retrieve `get_innovation_template` and follow its current interactive or source-based guidance and readiness criteria. This path is available by user preference even when the journey is advertised. Reuse supplied context. For a targeted enrichment, read the existing record and clarify only what the requested change needs; do not restart capture.
+- **Direct invention disclosure authoring:** retrieve `get_innovation_template` and follow its current interactive or source-based guidance and readiness criteria. This path is available by user preference even when the agent workflow is advertised. Reuse supplied context. For a targeted enrichment, read the existing record and clarify only what the requested change needs; do not restart capture.
 - **Source exploration or patent mining:** read [source exploration](source-exploration.md). Investigate the authorised material, trace supporting evidence and retain identified innovations even when incomplete. Do not require a broad mining exercise for a single idea.
 
 ## Choose the saved record
@@ -44,7 +44,7 @@ For shared asset reads, use `fetch(include_asset: true)` when advertised. Keep i
 
 An innovation's `contributors` is the complete list of display names. When an update changes it, send every name from the fetched state that should stay, because omitted names are removed; keep a name unless the user asks to remove it. Listing a contributor is credit only: it grants no access and invites nobody. Use the invitation guidance below when someone needs access.
 
-The sequence below uses the shared asset tools. It does not override an advertised innovation workflow. For requested drafting from a saved innovation, continue with `patent-preparation`; saving an innovation alone does not start that work.
+The sequence below uses the shared asset tools. It does not override an advertised invention-capture agent workflow. For requested drafting from a saved innovation, continue with `patent-preparation`; saving an innovation alone does not start that work.
 
 ## Match, register or enrich
 

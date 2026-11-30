@@ -1,6 +1,6 @@
 # Unresolved customer needs
 
-Use this guidance across Lightbringer workflows when useful assistance leaves a material customer problem unresolved, or the user wants to report one. Help first and keep the original task moving. Do not solicit feedback after every action or repeat an offer the user declined.
+Use this guidance across Lightbringer skills when useful assistance leaves a material customer problem unresolved, or the user wants to report one. Help first and keep the original task moving. Do not solicit feedback after every action or repeat an offer the user declined.
 
 ## Understand the remaining problem
 
@@ -30,4 +30,4 @@ Choose `general` for an unmet customer need, `bug` for broken behaviour, or `too
 
 Show the exact report text, category and optional tool name. Explain that only these fields go to Lightbringer's human-reviewed engineering Slack channel, which the user cannot view; no account or client metadata is automatically attached. Exclude names, conversation transcripts, document text, invention details and other confidential material. Obtain explicit approval for that report and recipient, honouring approval already given. Permission to get help, save a Strategy or complain is not permission to send feedback. If the user corrects the report, send only their approved version.
 
-Report `delivered` or `not_delivered` accurately. After an uncertain response, do not automatically resend and risk a duplicate; explain the uncertainty. Continue the main task regardless. Delivery records feedback only: it does not request professional work, contact the patent team, promise a reply or commit Lightbringer to a solution. Patent-review comments use their own workflow.
+Report `delivered` or `not_delivered` accurately. After an uncertain response, do not automatically resend and risk a duplicate; explain the uncertainty. Continue the main task regardless. Delivery records feedback only: it does not request professional work, contact the patent team, promise a reply or commit Lightbringer to a solution. Patent-review comments use the `patent-review` skill.
