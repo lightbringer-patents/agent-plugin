@@ -6,6 +6,11 @@ import unittest
 from build_release import package_files
 from validate_submission import ROOT
 
+SEARCH_RULE = (
+    "Do not put invention terms into web or patent searches or fetches outside Lightbringer tools. "
+    "While an agent workflow runs for an invention, do not search prior art for it."
+)
+
 
 class AgentWorkflowNamingTests(unittest.TestCase):
     @classmethod
@@ -22,9 +27,12 @@ class AgentWorkflowNamingTests(unittest.TestCase):
         text = " ".join(self.files["skills/agent-workflows/SKILL.md"].decode().split()).lower()
         intro, _, rest = text.partition("## choose an agent workflow")
         wait = rest.partition("## wait")[2].partition("## questions")[0]
-        self.assertIn("outside lightbringer tools", intro)
-        self.assertRegex(intro, r"do not search\b[^.]*\byourself")
-        self.assertRegex(wait, r"do not search\b[^.]*\byourself")
+        self.assertIn(SEARCH_RULE.lower(), intro)
+        self.assertIn("do not search prior art", wait)
+
+    def test_acceptance_case_quotes_the_search_rule(self):
+        text = " ".join((ROOT / "DISTRIBUTION.md").read_text().split())
+        self.assertIn(SEARCH_RULE, text)
 
     def test_packaged_skills_do_not_use_the_retired_names(self):
         for name, data in self.files.items():
