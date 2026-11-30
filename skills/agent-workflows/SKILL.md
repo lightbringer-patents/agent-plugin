@@ -5,7 +5,7 @@ description: Find, start and follow Lightbringer agent workflows, in which Light
 
 # Lightbringer agent workflows
 
-An agent workflow is work that Lightbringer's agent carries out in an agent conversation. The agent reads the platform data it needs, asks for what it cannot find and reports an outcome. Your part is to choose the agent workflow, give the inputs you already know, wait, deal with its questions and relay the outcome. Do not do the agent workflow's work yourself, and do not write your own version of its result. Follow the [service conduct](references/service-conduct.md) guidance.
+An agent workflow is work that Lightbringer's agent carries out in an agent conversation. The agent reads the platform data it needs, asks for what it cannot find and reports an outcome. Your part is to choose the agent workflow, give the inputs you already know, wait, deal with its questions and relay the outcome. Do not do the agent workflow's work yourself, and do not write your own version of its result. Do not put invention content into web or patent searches outside Lightbringer tools. While an agent workflow searches for an invention, do not search for it yourself. Follow the [service conduct](references/service-conduct.md) guidance.
 
 The description of `start_agent_workflow` names the available agent workflows. For each one, the description tells what it is for, what it reads, what it delivers and what it saves. The input schema of `start_agent_workflow` contains their inputs and describes each input. The description and the input schema can differ between connections, so read both in each conversation.
 
