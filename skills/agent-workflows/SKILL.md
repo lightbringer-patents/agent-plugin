@@ -5,7 +5,7 @@ description: Find, start and follow Lightbringer agent workflows, in which Light
 
 # Lightbringer agent workflows
 
-An agent workflow is work that Lightbringer's agent carries out in an agent conversation. The agent reads the platform data it needs, asks for what it cannot find and reports an outcome. Your part is to choose the agent workflow, give the inputs you already know, wait, deal with its questions and relay the outcome. Do not do the agent workflow's work yourself, and do not write your own version of its result. Follow the [service conduct](references/service-conduct.md) guidance.
+An agent workflow is work that Lightbringer's agent carries out in an agent conversation. The agent reads the platform data it needs, asks for what it cannot find and reports an outcome. Your part is to choose the agent workflow, give the inputs you already know, wait, deal with its questions and relay the outcome. Do not do the agent workflow's work yourself, and do not write your own version of its result. Do not put invention terms into web or patent searches or fetches outside Lightbringer tools. While an agent workflow runs for an invention, do not search prior art for it. Follow the [service conduct](references/service-conduct.md) guidance.
 
 The description of `start_agent_workflow` names the available agent workflows. For each one, the description tells what it is for, what it reads, what it delivers and what it saves. The input schema of `start_agent_workflow` contains their inputs and describes each input. The description and the input schema can differ between connections, so read both in each conversation.
 
@@ -36,6 +36,8 @@ Tell the user in one or two sentences what the agent workflow does and what it d
 ## Wait
 
 While the task is `running`, call `get_task_status` with the `task_id`. It waits for a change, up to `wait_seconds`, and returns early when the agent asks, finishes or stops. Call it again while the task is still running. When `activity` shows a new step, give the user a short update; do not repeat an unchanged one.
+
+While you wait, do not search prior art for the invention, even when the task runs for a long time.
 
 When a result includes `next_step`, it states the next action for the conversation; follow it.
 
