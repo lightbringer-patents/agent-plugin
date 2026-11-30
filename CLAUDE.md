@@ -22,11 +22,9 @@ release notes, logs, screenshots, and packaged artifacts. Draft PRs are public t
 
 ## Skills
 
-`skills/` is a copy. Release preparation writes it from the Lightbringer service
-repository, where the skills are maintained together with the MCP service. Change
-a skill at its source: ask a Lightbringer maintainer. CI refuses a change to
-`skills/` outside a release preparation branch, and release preparation stops when
-this copy holds content that the source does not.
+Lightbringer maintains the skills outside this repository and publishes them in
+`skills/` with each package release. Leave `skills/` unchanged here; to suggest a
+change to a skill, open an issue.
 
 Read `README.md` for repository-specific work. Keep `AGENTS.md` and `CLAUDE.md`
 equivalent when updating this policy.
