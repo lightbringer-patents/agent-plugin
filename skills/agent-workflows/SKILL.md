@@ -37,6 +37,8 @@ Tell the user in one or two sentences what the agent workflow does and what it d
 
 While the task is `running`, call `get_task_status` with the `task_id`. It waits for a change, up to `wait_seconds`, and returns early when the agent asks, finishes or stops. Call it again while the task is still running. When `activity` shows a new step, give the user a short update; do not repeat an unchanged one.
 
+While you wait, do not search for the invention yourself, even when the task runs for a long time; the agent workflow does that search.
+
 When a result includes `next_step`, it states the next action for the conversation; follow it.
 
 If your reply ends while the task is still `running`, tell the user that the agent continues to work. The user sees new progress only when you read the task again.

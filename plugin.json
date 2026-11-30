@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "lightbringer",
-  "version": "5.8.0",
+  "version": "5.8.1",
   "description": "Capture company context and innovations, develop IP strategies, request patent preparation, respond to reviews, and review patent portfolios through Lightbringer.",
   "author": {
     "name": "Lightbringer AB",
@@ -101,7 +101,7 @@
         }
       },
       "publication": {
-        "release_notes": "Version 5.8.0 renames the skill that starts Lightbringer agent workflows to agent-workflows. The skills start agent workflows with start_agent_workflow and its workflow input, and read the outcome from the agent_workflow field. Agent workflows need a connected service that offers start_agent_workflow; without it, the other skills continue. Earlier package versions use the previous tool and output names, so update the package. The other skills check the agent workflows first, as before. All eleven skills remain available subject to the connected tools. Capture does not request professional services."
+        "release_notes": "Version 5.8.1 keeps invention searches with the agent workflow: the assistant puts no invention content into web or patent searches outside Lightbringer tools, and does not search for an invention while an agent workflow searches for it. Version 5.8.0 renamed the skill that starts Lightbringer agent workflows to agent-workflows. The skills start agent workflows with start_agent_workflow and its workflow input, and read the outcome from the agent_workflow field. Agent workflows need a connected service that offers start_agent_workflow; without it, the other skills continue. Earlier package versions use the previous tool and output names, so update the package. The other skills check the agent workflows first, as before. All eleven skills remain available subject to the connected tools. Capture does not request professional services."
       },
       "onboardingSkill": "./skills/setup/SKILL.md"
     }
