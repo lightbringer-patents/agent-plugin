@@ -1,9 +1,9 @@
 # Capture handoff
 
 Use this path for an invention disclosure toward patenting when the user wants
-guided capture or accepts the recommended journey for detail capture. Lightweight
+guided capture or accepts the recommended agent workflow for detail capture. Lightweight
 idea saves use the innovation asset path. A user preference for the current
-assistant uses direct disclosure authoring even when the journey is available.
+assistant uses direct disclosure authoring even when the agent workflow is available.
 
 For explicit source exploration, read the authorised documents, engineering
 conversations or project material in the user's environment first. Capture
@@ -12,13 +12,13 @@ invention exists. Report what was covered, representative sources, contradiction
 and inaccessible material. Do not expand source scope or start recurring scans.
 An exploration request does not authorise storing its findings.
 
-For requested guided capture, inspect the connected `start_journey` definition.
+For requested guided capture, inspect the connected `start_agent_workflow` definition.
 Use `invention-capture` only if advertised and `answer_agent` and `get_task_status`
 are available. Supply only input names the connected schema accepts:
 
 - `request` and `invention`: the user's actual intent and selected invention.
   For an existing disclosure, include its exact reference and the requested
-  changes. Do not create a new destination before starting the journey.
+  changes. Do not create a new destination before starting the agent workflow.
 - `material`: evidence actually read, with source references, excerpts and dates
   or revisions when available. Preserve quantities, conditions, negations and
   uncertainty; distinguish a user statement from your interpretation.
@@ -35,8 +35,8 @@ When the advertised start schema accepts `writable_ids`, pass the exact existing
 record the user chose to edit in that top-level field. Keep the intended changes
 in `request` and the record reference in `invention`. Do not include records used
 only as source evidence. Omit `writable_ids` on a read-only connection. If access
-is requested during the journey, relay its approval question to the user as
-written and send only their answer with `answer_agent`, following `journeys`.
+is requested during the agent workflow, relay its approval question to the user as
+written and send only their answer with `answer_agent`, following `agent-workflows`.
 Evidence or a general capture request is not an answer to that approval. A declined
 request does not authorize a new destination. Follow the advertised schema when
 attachment inputs are unavailable.
@@ -49,7 +49,7 @@ available, explain which material is missing and pass a faithful bounded account
 Keep an inventory of originals actually transferred, rather than claiming that
 text excerpts attach their source files.
 
-Follow the returned task in `journeys`. Answer factual questions from the user's
+Follow the returned task in `agent-workflows`. Answer factual questions from the user's
 existing authorised context, without guessing. Relay personal decisions or missing
 facts to the user; reuse clear decisions already given. While the platform captures
 the disclosure, do not run a competing interview or write a second disclosure.
@@ -61,6 +61,6 @@ files. A completed turn may still have an unmet save criterion. On a read-only
 connection relay the unsaved result and web continuation. Saving a disclosure does
 not order professional preparation, review, filing or payment.
 
-If the journey or a required tool is unavailable before a run starts, use direct
+If the agent workflow or a required tool is unavailable before a run starts, use direct
 authoring when it can fulfil the request, or give the record's web continuation. Do not
-change an explicit destination, bypass a refusal, or claim a platform journey ran.
+change an explicit destination, bypass a refusal, or claim a platform agent workflow ran.

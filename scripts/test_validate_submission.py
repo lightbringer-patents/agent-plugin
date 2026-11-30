@@ -49,7 +49,7 @@ class SubmissionTests(unittest.TestCase):
                 "skills/company-context/SKILL.md",
                 "skills/innovation-capture/SKILL.md",
                 "skills/ip-strategy/SKILL.md",
-                "skills/journeys/SKILL.md",
+                "skills/agent-workflows/SKILL.md",
                 "skills/lightbringer-navigation/SKILL.md",
                 "skills/patent-portfolio/SKILL.md",
                 "skills/patent-preparation/SKILL.md",
@@ -63,7 +63,7 @@ class SubmissionTests(unittest.TestCase):
             path = f"skills/patent-review/references/{reference}"
             self.assertEqual(files[path], (ROOT / path).read_bytes())
         for reference in ("service-conduct.md", "unresolved-needs.md"):
-            path = f"skills/journeys/references/{reference}"
+            path = f"skills/agent-workflows/references/{reference}"
             self.assertEqual(files[path], (ROOT / path).read_bytes())
         self.assertFalse(any(p.startswith("scripts/") for p in files))
 

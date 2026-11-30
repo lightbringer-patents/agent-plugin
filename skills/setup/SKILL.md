@@ -1,13 +1,13 @@
 ---
 name: setup
-description: Get started with Lightbringer, understand the company's current IP situation and develop a practical first plan saved as a Strategy when requested. Use for onboarding, uncertainty about where to begin, or getting oriented with an unfamiliar patent portfolio. Direct requests to capture an idea, read or import records, respond to a review or request patent preparation go to their respective workflows.
+description: Get started with Lightbringer, understand the company's current IP situation and develop a practical first plan saved as a Strategy when requested. Use for onboarding, uncertainty about where to begin, or getting oriented with an unfamiliar patent portfolio. Direct requests to capture an idea, read or import records, respond to a review or request patent preparation go to their respective skills.
 ---
 
 # Get started with Lightbringer
 
 Help the user understand where they are with IP and what to do next. Meet them at their current situation, from no patent knowledge to an established portfolio. The outcome is a proportionate plan, documented as a draft Strategy when authorised, with a useful next action in the same conversation.
 
-When the connection offers `start_journey`, check the journeys that it names first. If one fits the user's goal, follow the `journeys` skill when it is installed. Otherwise continue with this workflow and do not mention journeys.
+When the connection offers `start_agent_workflow`, check the agent workflows that it names first. If one fits the user's goal, follow the `agent-workflows` skill when it is installed. Otherwise continue with this skill and do not mention agent workflows.
 
 ## Begin with why they came
 
@@ -61,4 +61,4 @@ Follow the Strategy workflow for capability selection, revisions and uncertain s
 
 Return a short inline summary, the confirmed saved Strategy link when available, and the next useful step with its reason. Explain any verification or evidence limits. The saved document and the conversational explanation serve different purposes; deliver both when saving succeeds.
 
-Continue through the appropriate available skill when the user wants to act: company-context for a shared brief, innovation-capture for a disclosure, patent-portfolio for evidence and authorised imports, ip-strategy for deeper decisions, or the requested review/preparation workflow. Carry forward established facts and open questions. Present professional assessment as a proposed next step until an actual service request is confirmed.
+Continue through the appropriate available skill when the user wants to act: company-context for a shared brief, innovation-capture for a disclosure, patent-portfolio for evidence and authorised imports, ip-strategy for deeper decisions, or the requested review/preparation skill. Carry forward established facts and open questions. Present professional assessment as a proposed next step until an actual service request is confirmed.
