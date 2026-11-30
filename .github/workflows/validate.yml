@@ -10,6 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Keep skills/ to release preparation
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release/service-')
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          if git diff --name-only "$BASE" HEAD -- skills | grep -q .; then
+            echo "::error::skills/ is a copy that release preparation writes. Change the skill at its source."
+            exit 1
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
