@@ -37,7 +37,7 @@ Harvest:
 - Per harvest theme, `search` categories `innovation`, `application`, `patent` (add `competitor_application`/`report` where relevant); track the theme×category matrix until every relevant cell is queried. `fetch` promising hits; assess overlap, continuations, conflicts.
 - Check prior runs: `search` in the `innovation` category with relevant concept terms, and their review outcomes via `list_reviews` (open and closed) + `get_review`. Reuse identical concepts and add new supported context through authorised updates, including to a previously rejected innovation when the tool permits. Preserve its decision history; never duplicate it to bypass a prior decision. If updates are unavailable, explain the limitation.
 - The search index updates asynchronously — vary query terms before concluding absence.
-- External patent research only to fill specific framing gaps; no novelty search.
+- Patent research only with Lightbringer tools, and only to fill specific framing gaps; no novelty search.
 
 ### Phase 3 — distinct ideas
 
