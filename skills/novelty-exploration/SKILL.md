@@ -7,13 +7,13 @@ description: Explore whether a technical idea has appeared in patents. Use when 
 
 Help the user get to the core of a technical solution, find related patent publications and retain useful evidence in Lightbringer. The result is a clearer technical explanation, an evidence-backed shortlist and focused questions for further investigation. Work from the conversation or authorised source material; an existing innovation record, patent portfolio or completed disclosure is not a prerequisite.
 
-When the connection offers `start_agent_workflow`, check the agent workflows that it names first. If one fits the user's goal, follow the `agent-workflows` skill when it is installed. Otherwise continue with this skill and do not mention agent workflows.
+When the connection offers `start_agent_workflow`, check the agent workflows that it names first. If one fits the user's goal, follow the `agent-workflows` skill when it is installed. Otherwise continue with this skill and do not mention agent workflows. While any agent workflow runs for the invention, including a capture workflow, do not search prior art for it.
 
 ## Offer innovation capture first
 
 Encourage the user to describe and register the invention in Lightbringer before a deeper exploration. Explain that guided capture helps articulate the technical solution and keeps a reusable description in their workspace. Present this as an option: “We can first capture your invention in Lightbringer to give the search a clear technical starting point, or do a small exploration here from what you have already described.”
 
-If the user chooses capture, use the bundled `innovation-capture` skill and its current platform guidance, then resume exploration from the supported description. Reuse an existing innovation when available; do not register a duplicate. Honour an existing registration instruction without asking again. If the user prefers a quick exploration, continue with the lightweight questions below without requiring registration, a capture template or a complete disclosure. Describing an idea in conversation does not itself authorise saving it, and registration does not request patent preparation.
+If the user chooses capture, use the bundled `innovation-capture` skill and its current platform guidance, then resume exploration from the supported description once any capture workflow for it has finished. Reuse an existing innovation when available; do not register a duplicate. Honour an existing registration instruction without asking again. If the user prefers a quick exploration, continue with the lightweight questions below without requiring registration, a capture template or a complete disclosure. Describing an idea in conversation does not itself authorise saving it, and registration does not request patent preparation.
 
 ## Understand the problem and mechanism
 
@@ -36,7 +36,7 @@ Use the connected `search_public_patents` tool for public publications. Use simp
 
 Search named competitors and relevant applicants found in the results, using supported filing-name variants. Do not restrict the search to known competitors: useful technical disclosures can come from other industries, universities or unfamiliar applicants. Keep uncertain company matches explicit; publication metadata does not verify current ownership.
 
-Use generic technical terms in external queries. Do not send confidential documents or undisclosed implementation details to external search services without authorisation covering that disclosure. Where that would be needed, agree a narrower query or obtain the missing authorisation.
+Search only with Lightbringer tools. Do not put invention terms into web or patent searches or fetches outside Lightbringer tools, even when the user agrees. In Lightbringer queries, use generic technical terms rather than confidential documents or undisclosed implementation details.
 
 Keep a compact record of queries, names searched and promising complete publication numbers. Stop when there is a useful shortlist and further similar searches add little, or when the agreed scope is reached. A zero-result query is a reason to revisit terminology, not evidence that the idea is novel. State that patent searches alone leave non-patent literature and other unsearched sources uncovered.
 
