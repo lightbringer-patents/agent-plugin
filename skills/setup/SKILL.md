@@ -7,7 +7,7 @@ description: Get started with Lightbringer, understand the company's current IP 
 
 Help the user understand where they are with IP and what to do next. Meet them at their current situation, from no patent knowledge to an established portfolio. The outcome is a proportionate plan, documented as a draft Strategy when authorised, with a useful next action in the same conversation.
 
-When the connection offers `start_agent_workflow`, check the agent workflows that it names first. If one fits the user's goal, follow the `agent-workflows` skill when it is installed. Otherwise continue with this skill and do not mention agent workflows.
+When the connection offers `start_agent_workflow`, check the agent workflows that it names first. If one fits the user's goal and the records it reads are in Lightbringer, follow the `agent-workflows` skill when it is installed. Otherwise continue with this skill and do not mention agent workflows.
 
 ## Begin with why they came
 
@@ -25,7 +25,7 @@ Use the conversation, supplied material and relevant accessible company context 
 
 Explore the gaps that change the next decision, conversationally and in plain language:
 
-- What the company is building or selling, and what matters commercially.
+- What the company is building, selling or researching, and where that work is described.
 - Why IP matters now and the outcome the user wants.
 - How this person handles the work today, which alternatives they have considered and what those approaches leave unresolved.
 - Existing ideas, confidential know-how, applications or patents, including those outside Lightbringer and work with existing advisers.
@@ -45,9 +45,9 @@ If the user has already onboarded or supplies an existing Strategy, read the rel
 
 Briefly reflect the understood situation and proposed priorities so the user can correct them. Do not make this recap another approval gate. Distinguish what they reported, what records support, what is proposed and what remains unknown.
 
-Load the `ip-strategy` skill before creating or revising a Strategy, and use it for strategic reasoning and document authoring. Carry forward the context and existing authorisation; do not restart its interview. When that skill is unavailable, use the advertised `get_strategy_template` guide and supported tool contracts. The live guide owns the creation schema and readiness criteria. Missing guidance or write permission is a limitation to explain, not a reason to claim a save or invent a contract.
+Load the `ip-strategy` skill as soon as the user wants a plan or asks what to protect, and let its capture guide lead from there. Carry forward the context and existing authorisation; do not ask again for what is already known. When that skill is unavailable, use the advertised `get_strategy_template` guide and supported tool contracts. The live guide owns the creation schema and readiness criteria. Missing guidance or write permission is a limitation to explain, not a reason to claim a save or invent a contract.
 
-The Strategy should stand alone: describe the scope and business objective, the current IP position and evidence limits, the few priorities that matter and why, and concrete next actions with unresolved dependencies. Include owners or timing only when established. Its depth should match the situation; record unknowns that later work must resolve. Do not prescribe filings, portfolio abandonment or legal conclusions from a high-level intake.
+Do not prescribe filings, portfolio abandonment or legal conclusions from a high-level intake.
 
 Carry the desired outcome, established timing, current approach and remaining obstacle into those existing sections where relevant. No PULL section or complete set of answers is required. Keep a proposed customer plan separate from any optional feedback report.
 

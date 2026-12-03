@@ -1,6 +1,6 @@
 ---
 name: patent-portfolio
-description: Review the saved patent portfolio and its families, compare with public publications, and carry out authorised imports or family updates in Lightbringer. Use for read-only portfolio reviews, family overviews, single or portfolio imports, and checks for new publications.
+description: Review the saved patent portfolio and its families, compare with public publications, and carry out authorised imports or family updates in Lightbringer. Use for read-only portfolio reviews, family overviews, single or portfolio imports, checks for new publications, and application status, timelines, progress, deadlines and available actions.
 ---
 
 # Patent portfolio
@@ -24,6 +24,45 @@ Use the tool schemas advertised by the connection. If a required capability is u
 When `show_patent_portfolio` is advertised and the user asks to see their portfolio, use it to present the accessible saved applications and patents as a component. It retrieves its own records and includes drafts, standalone applications and recorded family groups. After successful component display, let it serve as the portfolio answer: do not also produce a Markdown table, bullet inventory, row-by-row restatement, duplicate record links or boilerplate acknowledgement. Add only useful new observations and do not repeat warnings already visible in the component. A successful tool call alone does not confirm display. If display is unavailable or fails, or the user explicitly requests a text/table export, use the returned structured/text snapshot as the fallback without listing the same records again through another tool. The component is a snapshot, not a newly saved report or verification of ownership, legal status or complete coverage. If the tool is unavailable or denied, or retrieval itself fails, use the read-only workflow below and explain retrieval limits. Use selected record reads for deeper questions.
 
 Read [saved portfolio and families](references/saved-portfolio.md). List accessible applications and granted patents using `search` without a query and follow pagination. Use structured `family` overviews when returned, then `fetch` selected members for detail. Keep the innovation pipeline and competitor references separate unless requested. Summarise the saved families, jurisdictions, recorded statuses, priority provenance, coverage limits and gaps; do not perform writes for a review-only request.
+
+### Read an application timeline
+
+For the status of a specific application, including "what's going on with it?",
+or its progress, current activity, history, deadlines or next steps, resolve the
+saved application ID and call `fetch` with
+`id: "document:<id>#application_timeline"` when this timeline part is advertised
+before answering. A portfolio row or cached preview alone is not enough for this request.
+Report its current stage, recorded deadlines, actions owned by `current_user`,
+and confirmed Lightbringer activity, preserving unknowns and distinguishing other
+reviewers' work. The returned `text` contains the timeline snapshot as JSON;
+`fetch` reads all history pages internally or reports a failed read. Keep one
+summary per application and deduplicate actions by ID or explicit `sourceIds` links.
+
+Use the returned route-specific stages rather than inventing a percentage. Keep
+Lightbringer's activity separate from actions whose owner is `current_user`.
+Imported progress is not evidence that Lightbringer is working on the case.
+Unknown activity stays unknown. Recorded deadlines can be undated, overdue or
+completed; a date alone does not assign work to the user. Do not calculate legal
+deadlines. A review, its task and a linked letter/deadline can represent one
+obligation: include the action once with its dates and returned continuation.
+Separate obligations on the same application stay separate. When the response
+includes `supersededTasks`, each exact task/review link identifies an old task
+represented by that review. Keep the review once according to its current owner
+and availability; do not turn the old task into another action or a task-status
+investigation, including after your review response. Without that evidence, do
+not infer replacement merely from a shared case or an empty action list.
+`relatedTasks` identifies separate execution work connected to a review, not a
+superseded obligation. Preserve its recorded owner, including `unassigned`;
+approving countries does not complete validation or establish Lightbringer activity.
+
+This read performs no actions. Show available continuations without approving
+reviews, completing tasks, starting work or changing dates. For "what needs my
+attention?" across the portfolio, use the advertised Next steps workflow when
+available; it checks timeline actions alongside reviews, tasks and other sources.
+If the timeline capability or a read is unavailable, state that coverage gap;
+ordinary record reads can provide limited history but cannot establish that no
+user action is pending. A successful empty action list describes this application
+at the returned `asOf` time, not the whole portfolio or ongoing monitoring.
 
 ### Import a single patent
 

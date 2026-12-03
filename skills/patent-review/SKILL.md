@@ -1,15 +1,15 @@
 ---
 name: patent-review
-description: Help the user read and respond to Lightbringer Strategy, report, patent-draft and validation reviews. Use for review instructions, attorney redlines, proposed amendments, document comments, review discussion, validation country selection and explicit approve/request-changes responses. Innovation capture and requests to start patent preparation are separate skills.
+description: Help the user read and respond to Lightbringer Strategy, report, patent-draft, prosecution-response and validation reviews. Use for review instructions, attorney redlines, proposed amendments, document comments, review discussion, validation country selection and explicit approve/request-changes responses. Innovation capture and requests to start patent preparation are separate skills.
 ---
 
 # Patent review
 
 Read the review, its instructions and its actual artifacts, prepare sourced feedback in the user's voice, and post only authorised comments or decisions. Read [service conduct](references/service-conduct.md) and [review guidance](references/review-workflows.md).
 
-Use the connected organisation and accessible reviews where the user is a participant or creator. Locate the requested review with `list_reviews`, preserving its `target` (`strategy`, `report` or `document`), its type and the available Strategy, report, case and innovation references. Do not relabel a Strategy review as a report, and do not handle an unrecognised review type as a patent draft. When the host presents the review list as a component, let it serve as the list; do not restate every review in chat. Then read `get_review`, including the instructions, the document, threads and review discussion. Show the review's instructions before interpreting the material; if none are recorded, say so instead of supplying a brief. If the review is ambiguous, clarify it. If document rendering is unavailable, explain the limitation and offer the platform link; do not infer missing content or recommend approval from metadata alone.
+Use the connected organisation and accessible reviews where the user is a participant or creator. For a named application, resolve its exact saved document ID with `search` before listing reviews. When `list_reviews` advertises `document_id`, pass that ID so the app shows only reviews for that application. Do not match by title alone or widen an empty result to the full inbox. If the filter is unavailable, use selected-record `fetch` reads or a known `get_review` ID; do not display the unfiltered inbox for a single-application request. Use unfiltered `list_reviews` for a general review-inbox request. Locate the requested review within that scope, preserving its `target` (`strategy`, `report` or `document`), its type and the available Strategy, report, case and innovation references. Do not relabel a Strategy review as a report, and do not handle an unrecognised review type as a patent draft. When the host presents the review list as a component, let it serve as the list; do not restate every review in chat. Then read `get_review`, including the instructions, the document, threads and review discussion. Show the review's instructions before interpreting the material; if none are recorded, say so instead of supplying a brief. If the review is ambiguous, clarify it. If document rendering is unavailable, explain the limitation and offer the platform link; do not infer missing content or recommend approval from metadata alone.
 
-Comments belong to a review. Use `add_comment` for an exact document passage, `reply_to_comment` with a stable document comment ID for a thread, and `add_discussion_comment` for a general review remark. If a required action is unavailable, keep the feedback as a draft and provide the platform continuation.
+Comments belong to a review. When `get_review` advertises `include_asset_id`, send `include_asset_id: true`. If the result returns `asset_id`, the document under review is that asset: read it and comment on it as described under "Comment on the review's asset" in the [review guidance](references/review-workflows.md). Without `asset_id`, use `add_comment` for an exact document passage and `reply_to_comment` with a stable document comment ID for a thread. Either way, use `add_discussion_comment` for a general review remark. If a required action is unavailable, keep the feedback as a draft and provide the platform continuation.
 
 ## Authorisation
 
@@ -18,18 +18,47 @@ Autonomy: comments post in the user's name, so nothing posts unapproved. Assembl
 ## Strategy or report review
 
 1. `list_reviews` (open) → the review carrying the selected Strategy or report. No review → `search`/`fetch` read-only. Comment on the record itself only as described under "Comments on a record outside a review"; otherwise tell the user commenting requires a review.
-2. `get_review`; read the instructions, the document, all threads and the review discussion before drafting — a point already in a thread becomes a reply, never a new comment.
+2. `get_review`, with `include_asset_id: true` when advertised; read the instructions, the document (from the asset when `asset_id` is returned), all threads and the review discussion before drafting — a point already in a thread becomes a reply, never a new comment.
 3. Assess against the instructions: internal consistency, unsupported claims, portfolio and strategy fit (`search`/`fetch` for context), plus the user's specific asks.
-4. Classify (rules below) → discovery screen → batch confirmation → `add_comment` with exact `quoted_text` anchors (`target_user_ids` only on request); general review remarks use `add_discussion_comment` when available.
+4. Classify (rules below) → discovery screen → batch confirmation → passage comments with `comment` on the asset when `asset_id` is returned, otherwise `add_comment` with exact `quoted_text` anchors (`target_user_ids` only on request); general review remarks use `add_discussion_comment` when available.
 5. Summarise in chat; no report file.
 
 ## Patent draft review
 
-1. `list_reviews` → `get_review` (instructions, document, threads, attorney redlines with original/replacement/rationale, response status). Inspect proposed amendments separately from attorney redlines; the document body may still show baseline text. Follow the reference when rendering is unavailable.
+1. `list_reviews` → `get_review` (instructions, document, threads, attorney redlines with original/replacement/rationale, response status), with `include_asset_id: true` when advertised; when `asset_id` is returned, read the document from the asset. Inspect proposed amendments separately from attorney redlines; the document body may still show baseline text. Follow the reference when rendering is unavailable.
 2. Triage threads addressed to or awaiting the user; read the source invention disclosure with `fetch` and `include_asset: true` for claim-support questions.
 3. Review against the instructions and the checklist in the reference (claim support, innovation description consistency, terminology, embodiments, strategy fit, redlines).
-4. Classify each item → discovery screen → batch confirmation → post: replies via `reply_to_comment` (explicit `comment_id`; never a thread-anchored `add_comment`), new passage-specific feedback via `add_comment`, and general review remarks via `add_discussion_comment` when available.
+4. Classify each item → discovery screen → batch confirmation → post. With `asset_id`, new passage-specific feedback and replies go via `comment` on the asset. Without it, replies go via `reply_to_comment` (explicit `comment_id`; never a thread-anchored `add_comment`) and new passage-specific feedback via `add_comment`. General review remarks go via `add_discussion_comment` when available.
 5. `respond_to_review` only as above. Summarise in chat.
+
+## Prosecution response
+
+For a request to see a specific application's prosecution response, keep every
+read and displayed item scoped to the resolved application. Read its matching
+prosecution review with `get_review` when one is available. Follow the returned
+prosecution-round asset ID with `fetch` and `include_asset: true`; if there is no
+review, use the application's `fetch` result to find its recorded round reference.
+Do not guess a round ID. If several rounds could be intended, use the requested
+round or clarify which one.
+
+Read `document:<id>#application_timeline` through `fetch` when the connection
+advertises that part, to check current activity, deadlines and user actions.
+An empty review list does not mean that no response exists, and preparation work
+may not yet have a review. Lead with the round's client report when it contains
+text; read the response or attorney's working report when that is what the user
+asks for. If the recorded status says preparation is ongoing and the requested
+text is not available, explain that status. Do not add a view/open invitation for
+a response that is not available. Only offer a continuation when the tool result
+explicitly supplies an available user action. Record IDs and asset references are
+not browser links: never construct a URL from them or add a guessed path, query
+parameter or fragment. Use a returned platform URL only for the destination it
+actually identifies; an application URL does not establish a viewable response.
+Do not claim the user must act, that Lightbringer is working, or that notification
+will follow unless the returned evidence says so. If access or rendering fails,
+state that limitation instead of interpreting it as preparation. Never substitute
+another application's reviews or response. After the scoped review app displays,
+use chat only for response content or status it does not contain; do not repeat
+its review row or record link. A read does not approve or start work.
 
 ## Validation review
 
@@ -40,7 +69,7 @@ Autonomy: comments post in the user's name, so nothing posts unapproved. Assembl
 
 ## Comments on a record outside a review
 
-When the connection advertises `comment`, the user can comment directly on an invention disclosure, a patent draft or a report whose asset is commentable, without a review. Where the advertised `target` schema includes it, a Strategy takes comments the same way; name a section by the ID of an entry in its `data.sections`. Where the advertised input includes `illustration_id`, a drawing of an invention disclosure, or of a PCT application's inventor additions, takes one thread of its own: start it with the drawing's ID from `data.illustrations` in place of a quoted passage. Use only the targets and fields that this connection advertises. Read the record with `fetch` and `include_asset: true`, adding `include_discussions: true` to see existing threads; a point already in a thread becomes a reply. Use the asset's type and ID as the `target` and copy the passage exactly as rendered. An ambiguous passage returns candidates with ready selectors; choose with the user rather than guessing. The feedback rules, discovery screen, provenance tag and batch approval below apply unchanged. Resolving or reopening a thread with `update_comment_thread` and deleting with `delete_comment` each need the user's decision; a refused deletion reflects their rights, not a reason to remove the thread another way. Every request posts a new comment, so after an uncertain result read the threads before sending again. Threads that belong to a review continue to use the review tools above. Without `comment`, keep the feedback as a draft and offer the platform.
+When the connection advertises `comment`, the user can comment directly on an invention disclosure, a patent draft or a report whose asset is commentable, without a review. Where the advertised `target` schema includes it, a Strategy takes comments the same way; name a section by the ID of an entry in its `data.sections`. Where the advertised input includes `illustration_id`, a drawing of an invention disclosure, or of a PCT application's inventor additions, takes one thread of its own: start it with the drawing's ID from `data.illustrations` in place of a quoted passage. Use only the targets and fields that this connection advertises. Read the record with `fetch` and `include_asset: true`, adding `include_discussions: true` to see existing threads; a point already in a thread becomes a reply. Use the asset's type and ID as the `target` and copy the passage exactly as rendered. An ambiguous passage returns candidates with ready selectors; choose with the user rather than guessing. The feedback rules, discovery screen, provenance tag and batch approval below apply unchanged. Resolving or reopening a thread with `update_comment_thread` and deleting with `delete_comment` each need the user's decision; a refused deletion reflects their rights, not a reason to remove the thread another way. Every request posts a new comment, so after an uncertain result read the threads before sending again. Threads that belong to a review follow the review steps above: through the review's asset when `get_review` returns `asset_id`, otherwise through the review comment tools. Without `comment`, keep the feedback as a draft and offer the platform.
 
 ### Feedback rules (binding; boundary cases in the reference)
 
