@@ -32,11 +32,11 @@ Keep these distinctions explicit:
 
 When filing choices or jurisdiction affect the decision, read the relevant priority applications’ region and the stated filing plans before choosing the jurisdictional framing. Do not make a first-filing interview a prerequisite for strategy work that does not depend on it. The organisation's home country can be a provisional starting point when appropriate, but does not establish where it first filed or must file. A connected adviser’s country is not necessarily the client’s country. Identify conflicting evidence and material gaps instead of assuming a route.
 
-For that analysis, use the established filing context and label jurisdiction-specific conclusions. For example, a US company with a relevant US first filing should receive USPTO-first framing; EPO or other-office considerations belong where target markets or filing plans support them. This is a contextual example, not a universal filing recommendation. Do not invent legal rules or deadlines; identify questions requiring qualified review.
+For that analysis, use the established filing context and label jurisdiction-specific conclusions. For example, a US company with a relevant US first filing should receive USPTO-first framing; EPO or other-office considerations belong where target markets or filing plans support them. This is a contextual example, not a universal filing recommendation. Do not invent legal rules or deadlines.
 
 ## Connect differentiation to protection priorities
 
-Identify the capabilities that make the business outcome possible: what creates customer value, where the technical advantage lies, how durable it may be, and which dependencies matter. Ground the scope in mechanisms and evidence rather than product names or marketing claims alone. Where no product is defined, weigh a capability by how many possible applications depend on it, how hard it would be to work around, and how soon it will be disclosed.
+Identify the capabilities that make the business outcome possible: what creates customer value, where the technical advantage lies, how durable it may be, and what the organisation must stay free to use even where that is not its advantage. Ground the scope in mechanisms and evidence rather than product names or marketing claims alone. Where no product is defined, weigh a capability by how many possible applications depend on it, how hard it would be to work around, and how soon it will be disclosed.
 
 For each material capability, consider:
 
@@ -46,7 +46,7 @@ For each material capability, consider:
 - Whether control depends on ownership, licences, partners or access to know-how that remains to be checked.
 - Which options deserve comparison: patent protection, confidential know-how, contractual arrangements, licensing, publication, continued execution or deferral.
 
-These are options to evaluate, not legal conclusions or instructions to execute. Do not infer patentability from a technical benefit, dismiss software by category, or treat a publication as permission to operate. If an option depends on claim scope, ownership, disclosure consequences or other legal questions, state the precise question for qualified review.
+Say which forms of protection suit the kind of thing it is, and which aspects could each be protected, such as the thing itself, how it is made and how it is used. Do not dismiss software by category, or treat a publication, or the organisation's own patent, as permission to operate.
 
 ## Make choices under constraints
 
@@ -75,7 +75,7 @@ Where professional assessment or execution is needed, identify the question and 
 
 ## Keep the strategy usable as context
 
-The strategy should help a later assistant understand why an innovation matters, what a portfolio decision serves and which landscape developments would change priorities. Include the relevant scope, reasoning and source references in the document itself.
+The strategy should help a later assistant understand why an innovation matters, which areas were set aside, what a portfolio decision serves and which landscape developments would change priorities. Include the relevant scope, reasoning and source references in the document itself.
 
 On revision, check the consequences of the requested change across affected sections. A new market may change assumptions and actions; a launch delay may change timing without changing the protection objective. Preserve unrelated priorities and decisions. Retire stale assertions in the affected text rather than leave contradictory old and new recommendations side by side.
 

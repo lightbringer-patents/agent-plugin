@@ -17,7 +17,7 @@ workflow cannot read private external material merely because a link was supplie
 Guided disclosure capture may start immediately with the facts already available.
 Keep these choices distinct from a professional-service request.
 
-When `start_agent_workflow` is offered and the user's goal may fit an agent workflow, check its description before you choose another skill. Compare the goal with each agent workflow that the description names: what it is for, what it reads and what it delivers. If one fits, use it. If two fit, choose the closer one, or ask one short question when the choice changes the result. If none fits, continue with the relevant skill and do not mention agent workflows.
+When `start_agent_workflow` is offered and the user's goal may fit an agent workflow, check its description before you choose another skill. Compare the goal with each agent workflow that the description names: what it is for, what it reads and what it delivers. If one fits and the records it reads are in Lightbringer, use it. If two fit, choose the closer one, or ask one short question when the choice changes the result. If none fits, continue with the relevant skill and do not mention agent workflows.
 
 If `start_agent_workflow` is not offered, or the service says that an agent workflow is not available, continue with the other skills. Do not describe an agent workflow that the connection cannot start. If the description of `start_agent_workflow` names no agent workflow, for example because the connection still holds an older definition, start none and continue with the relevant skill; do not look for a separate list of agent workflows.
 
