@@ -7,7 +7,7 @@ description: Explore whether a technical idea has appeared in patents. Use when 
 
 Help the user get to the core of a technical solution, find related patent publications and retain useful evidence in Lightbringer. The result is a clearer technical explanation, an evidence-backed shortlist and focused questions for further investigation. Work from the conversation or authorised source material; an existing innovation record, patent portfolio or completed disclosure is not a prerequisite.
 
-When the connection offers `start_agent_workflow`, check the agent workflows that it names first. If one fits the user's goal, follow the `agent-workflows` skill when it is installed. Otherwise continue with this skill and do not mention agent workflows. While any agent workflow runs for the invention, including a capture workflow, do not search prior art for it.
+When the connection offers `start_agent_workflow`, check the agent workflows that it names first. If one fits the user's goal, follow the `agent-workflows` skill when it is installed. Otherwise continue with this skill and do not mention agent workflows. While any agent workflow runs for the invention, including a capture workflow, do not search prior art for it unless the user asks you to; then search with Lightbringer tools. A search outside Lightbringer tools still needs the user's specific request for one, the warning and the confirmation described under “Search related and competitor patents”.
 
 ## Offer innovation capture first
 
@@ -36,7 +36,7 @@ Use the connected `search_public_patents` tool for public publications. Use simp
 
 Search named competitors and relevant applicants found in the results, using supported filing-name variants. Do not restrict the search to known competitors: useful technical disclosures can come from other industries, universities or unfamiliar applicants. Keep uncertain company matches explicit; publication metadata does not verify current ownership.
 
-Search only with Lightbringer tools. Do not put invention terms into web or patent searches or fetches outside Lightbringer tools, even when the user agrees. In Lightbringer queries, use generic technical terms rather than confidential documents or undisclosed implementation details.
+Search only with Lightbringer tools by default. Do not put invention terms into web or patent searches or fetches outside Lightbringer tools unless the user asks specifically for a search outside Lightbringer tools. A request to check novelty or to find prior art is not that request, and do not propose an outside search. When the user asks for one, tell them first that it sends those terms to a service outside Lightbringer, where Lightbringer cannot control their confidentiality, then wait: search only after they confirm in reply. The confirmation covers the searches for that request only. In Lightbringer queries, use generic technical terms rather than confidential documents or undisclosed implementation details.
 
 Keep a compact record of queries, names searched and promising complete publication numbers. Stop when there is a useful shortlist and further similar searches add little, or when the agreed scope is reached. A zero-result query is a reason to revisit terminology, not evidence that the idea is novel. State that patent searches alone leave non-patent literature and other unsearched sources uncovered.
 
