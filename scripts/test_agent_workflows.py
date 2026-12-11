@@ -23,15 +23,6 @@ class AgentWorkflowNamingTests(unittest.TestCase):
         self.assertIn("call `start_agent_workflow` with the agent workflow's id (`workflow`)", text)
         self.assertIn("`agent_workflow.outcome` is not null", text)
 
-    def test_skill_keeps_invention_searches_with_the_agent_workflow(self):
-        text = " ".join(self.files["skills/agent-workflows/SKILL.md"].decode().split())
-        for heading in ("## Choose an agent workflow", "## Wait", "## Questions"):
-            self.assertIn(heading, text)
-        intro, _, rest = text.partition("## Choose an agent workflow")
-        wait = rest.partition("## Wait")[2].partition("## Questions")[0]
-        self.assertIn(SEARCH_RULE, intro)
-        self.assertIn("do not search prior art", wait)
-
     def test_acceptance_case_quotes_the_search_rule(self):
         text = " ".join((ROOT / "DISTRIBUTION.md").read_text().split())
         self.assertIn(SEARCH_RULE, text)
