@@ -5,7 +5,7 @@ description: Find, start and follow Lightbringer agent workflows, in which Light
 
 # Lightbringer agent workflows
 
-An agent workflow is work that Lightbringer's agent carries out in an agent conversation. The agent reads the platform data it needs, asks for what it cannot find and reports an outcome. Your part is to choose the agent workflow, give the inputs that the user gave or approved, wait, put its questions to the user and relay the outcome. Do not do the agent workflow's work yourself, and do not write your own version of its result. Do not put invention terms into web or patent searches or fetches outside Lightbringer tools. While an agent workflow runs for an invention, do not search prior art for it. Follow the [service conduct](references/service-conduct.md) guidance.
+An agent workflow is work that Lightbringer's agent carries out in an agent conversation. The agent reads the platform data it needs, asks for what it cannot find and reports an outcome. Your part is to choose the agent workflow, give the inputs that the user gave or approved, wait, put its questions to the user and relay the outcome. Do not do the agent workflow's work yourself, and do not write your own version of its result. Do not put invention terms into web or patent searches or fetches outside Lightbringer tools unless the user asks specifically for a search outside Lightbringer tools. A request to check novelty or to find prior art is not that request, and do not propose an outside search. When the user asks for one, tell them first that it sends those terms to a service outside Lightbringer, where Lightbringer cannot control their confidentiality, then wait: search only after they confirm in reply. The confirmation covers the searches for that request only. While an agent workflow runs for an invention, do not search prior art for it unless the user asks you to; then search with Lightbringer tools. An outside search still needs the user's specific request for one, the warning and the confirmation above. Follow the [service conduct](references/service-conduct.md) guidance.
 
 The description of `start_agent_workflow` names the available agent workflows. For each one, the description tells what it is for, what it reads, what it delivers and what it saves. The input schema of `start_agent_workflow` contains their inputs and describes each input. The description and the input schema can differ between connections, so read both in each conversation.
 
@@ -37,7 +37,7 @@ Tell the user in one or two sentences what the agent workflow does and what it d
 
 While the task is `running`, call `get_task_status` with the `task_id`. It waits for a change, up to `wait_seconds`, and returns early when the agent asks, finishes or stops. Call it again while the task is still running. When `activity` shows a new step, give the user a short update; do not repeat an unchanged one.
 
-While you wait, do not search prior art for the invention, even when the task runs for a long time.
+While you wait, do not search prior art for the invention unless the user asks you to, even when the task runs for a long time; then search with Lightbringer tools. An outside search still needs the user's specific request for one, the warning and the confirmation above.
 
 When a result includes `next_step`, it describes the state of the conversation.
 
