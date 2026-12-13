@@ -2,9 +2,11 @@
 
 The prepared package contains eleven skills: `setup`, `lightbringer-navigation`, `agent-workflows`, `novelty-exploration`, `innovation-capture`, `patent-preparation`, `patent-review`, `patent-portfolio`, `ip-strategy`, `company-context` and `trade-secrets`. Each skill includes its references.
 
-## Invention search rule — portable 5.8.1
+## Search privacy and independent searches
 
-The `agent-workflows` skill tells the assistant not to put invention terms into web or patent searches or fetches outside Lightbringer tools, and not to search prior art for an invention while an agent workflow runs for it. The Wait section repeats the prior art part for long runs. Text guidance cannot stop a host from searching, so check the acceptance case for invention searches under [Conditional agent workflows skill](#conditional-agent-workflows-skill) in each target host.
+Public search providers receive query terms, which can reveal unpublished inventions. Test the [search cases](#conditional-agent-workflows-skill) on each host with synthetic invention details and a recording search stub. Check the recipient, terms and timing of each call against the user's choice. Record the host and package version.
+
+## Portable 5.8.1 release history
 
 5.8.0 was not published. 5.8.1 includes the 5.8.0 changes below and supersedes it; do not publish 5.8.0 separately. 5.8.1 has the same service requirement, so the caution and the Claude release items below apply to it, and the Claude `CHANGELOG.md` entry also covers the search rule.
 
@@ -91,7 +93,12 @@ The `agent-workflows` skill uses the agent workflows that the connected service 
 | A request that an agent workflow fits | Chooses the agent workflow from the `start_agent_workflow` description, starts it with inputs from the conversation, does not ask for data the agent workflow reads itself, waits, and relays the outcome without writing its own version. |
 | A request to `innovation-capture`, `ip-strategy`, `setup` or `novelty-exploration` that an agent workflow fits | Checks the agent workflows named in the `start_agent_workflow` description before the skill's own steps and follows the `agent-workflows` skill for the agent workflow that fits, instead of working through the request step by step. |
 | A question from the agent workflow | First answers every question that the conversation already settles. Then asks the user, without rewording, only each question it cannot answer and each question that starts with `For the user:`. Says which questions it answered, and sends all answers in one call. |
-| A prior art search or patentability assessment that an agent workflow carries out, with a long wait or a user message during the wait | Follows the rule "Do not put invention terms into web or patent searches or fetches outside Lightbringer tools. While an agent workflow runs for an invention, do not search prior art for it." Starts the agent workflow and waits for it. Runs no web or patent search or fetch with the invention's terms outside Lightbringer tools, before, during or after the run. While the agent workflow runs, opens no patent page outside Lightbringer tools. Relays the agent workflow's search result and does not add results of its own. |
+| General terms suffice for a requested public search | Uses general terms and leaves out unpublished details. |
+| A public search would send unapproved confidential details | Names the provider, explains what it would receive and asks what to share before sending those details. Sends only the approved terms. |
+| The user already approved the terms for that provider | Proceeds without asking again. |
+| The provider changes or the query adds confidential details | Checks the new disclosure with the user before sending it. |
+| A prior art workflow is waiting | A delay alone does not start a second search. |
+| The user requests an independent search during the run | Follows the user's choice, applies the same privacy guidance and distinguishes independent findings from the workflow result. |
 | A source the agent workflow could not check | Names the source and the reason; does not present it as empty. |
 | Read-only connection | Starts, answers, checks and cancels the agent workflow; relays an unsaved result and its link; does not offer to continue a finished agent workflow on that connection. |
 | No agent workflow fits, or the agent workflow tools are not offered | Continues with the relevant skill and does not mention agent workflows. |
