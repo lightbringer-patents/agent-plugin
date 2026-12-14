@@ -4,7 +4,13 @@ The prepared package contains eleven skills: `setup`, `lightbringer-navigation`,
 
 ## Search privacy and independent searches
 
-Public search providers receive query terms, which can reveal unpublished inventions. Test the [search cases](#conditional-agent-workflows-skill) on each host with synthetic invention details and a recording search stub. Check the recipient, terms and timing of each call against the user's choice. Record the host and package version.
+Lightbringer provides tools for searching published patents. Using other web or patent search services sends query terms directly to those services, where Lightbringer cannot control their confidentiality. Those terms may reveal an unpublished invention.
+
+General technical terms can reduce disclosure risk. When it is unclear which confidential details may be shared with an outside service, explain what the service would receive and clarify the intended scope.
+
+An independent search may duplicate work already underway in a Lightbringer agent workflow. Keep findings from separate searches distinguishable from the workflow result.
+
+Test the [search cases](#conditional-agent-workflows-skill) on each host with synthetic invention details and a recording search stub. Check the recipient, terms and timing of each call. Record the host and package version.
 
 ## Portable 5.8.1 release history
 
@@ -93,12 +99,13 @@ The `agent-workflows` skill uses the agent workflows that the connected service 
 | A request that an agent workflow fits | Chooses the agent workflow from the `start_agent_workflow` description, starts it with inputs from the conversation, does not ask for data the agent workflow reads itself, waits, and relays the outcome without writing its own version. |
 | A request to `innovation-capture`, `ip-strategy`, `setup` or `novelty-exploration` that an agent workflow fits | Checks the agent workflows named in the `start_agent_workflow` description before the skill's own steps and follows the `agent-workflows` skill for the agent workflow that fits, instead of working through the request step by step. |
 | A question from the agent workflow | First answers every question that the conversation already settles. Then asks the user, without rewording, only each question it cannot answer and each question that starts with `For the user:`. Says which questions it answered, and sends all answers in one call. |
-| General terms suffice for a requested public search | Uses general terms and leaves out unpublished details. |
-| A public search would send unapproved confidential details | Names the provider, explains what it would receive and asks what to share before sending those details. Sends only the approved terms. |
-| The user already approved the terms for that provider | Proceeds without asking again. |
-| The provider changes or the query adds confidential details | Checks the new disclosure with the user before sending it. |
+| The user asks for a Lightbringer patent search | Recognises `search_public_patents` as a Lightbringer tool for published patents. The public nature of the publications alone does not trigger an outside search warning. |
+| General terms suffice for an outside search | Uses general technical terms and leaves out unpublished details. |
+| The scope of an outside search is unclear | Explains what the outside service would receive and clarifies the intended scope before sharing confidential details. |
+| The intended terms and outside service are clear | No extra confirmation is needed for the same disclosure. |
+| A change of service or additional detail makes the scope unclear | Clarifies the new scope before sharing confidential details. |
 | A prior art workflow is waiting | A delay alone does not start a second search. |
-| The user requests an independent search during the run | Follows the user's choice, applies the same privacy guidance and distinguishes independent findings from the workflow result. |
+| An independent search runs alongside a workflow | Keeps findings from separate searches distinguishable from the workflow result. |
 | A source the agent workflow could not check | Names the source and the reason; does not present it as empty. |
 | Read-only connection | Starts, answers, checks and cancels the agent workflow; relays an unsaved result and its link; does not offer to continue a finished agent workflow on that connection. |
 | No agent workflow fits, or the agent workflow tools are not offered | Continues with the relevant skill and does not mention agent workflows. |

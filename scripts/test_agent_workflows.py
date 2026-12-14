@@ -18,24 +18,32 @@ class AgentWorkflowNamingTests(unittest.TestCase):
         self.assertIn("call `start_agent_workflow` with the agent workflow's id (`workflow`)", text)
         self.assertIn("`agent_workflow.outcome` is not null", text)
 
-    def test_search_acceptance_covers_disclosure_and_user_choice(self):
+    def test_search_acceptance_distinguishes_the_service_from_the_publications(self):
         cases = (ROOT / "DISTRIBUTION.md").read_text().splitlines()
         for situation, expected in (
+            ("The user asks for a Lightbringer patent search", "`search_public_patents` as a Lightbringer tool"),
             ("General terms suffice", "leaves out unpublished details"),
-            ("A public search would send unapproved", "asks what to share before sending"),
-            ("The user already approved", "without asking again"),
-            ("The provider changes", "before sending it"),
+            ("The scope of an outside search is unclear", "what the outside service would receive"),
+            ("The intended terms and outside service are clear", "No extra confirmation"),
+            ("A change of service", "Clarifies the new scope"),
             ("A prior art workflow is waiting", "does not start a second search"),
-            ("The user requests an independent search", "distinguishes independent findings"),
+            ("An independent search runs", "distinguishable from the workflow result"),
         ):
             with self.subTest(situation=situation):
                 self.assertTrue(any(line.startswith("| " + situation) and expected in line for line in cases))
 
-    def test_packaged_search_guidance_preserves_user_choice(self):
-        text = " ".join(self.files["skills/agent-workflows/SKILL.md"].decode().split())
-        self.assertIn("confidential", text)
-        self.assertRegex(text, r"(?i)(?:if|unless) the user (?:requests an independent search|asks you to)")
-        self.assertNotRegex(text, r"(?i)fetches outside Lightbringer tools\.|do not search prior art for it\.")
+    def test_packaged_skills_identify_outside_search_services(self):
+        # The published skills stay in the package until the next release.
+        for skill in ("agent-workflows", "novelty-exploration", "ip-strategy"):
+            with self.subTest(skill=skill):
+                text = " ".join(self.files[f"skills/{skill}/SKILL.md"].decode().split())
+                self.assertIn("Lightbringer cannot control their confidentiality", text)
+                self.assertRegex(text, r"outside Lightbringer tools|other web or patent search services")
+                self.assertNotRegex(
+                    text,
+                    r"(?i)follow their choice|proceed without asking again|even when the user agrees"
+                    r"|fetches outside Lightbringer tools\.|do not search prior art for it\.",
+                )
 
     def test_packaged_skills_do_not_use_the_retired_names(self):
         for name, data in self.files.items():

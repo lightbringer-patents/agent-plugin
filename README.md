@@ -21,7 +21,11 @@ The package includes eleven skills. Patent discovery uses `search_public_patents
 - **ip-strategy:** develop and revise an actionable company, product or technology strategy, connecting business objectives, evidence, protection options and next actions. Save and maintain a Strategy through the connected tools when available; publication is a separate explicit action. Offer to invite the people who own the decision once a Strategy is published.
 - **trade-secrets:** explain trade secrets, how they differ from patents, and how the trade secret register works. With the `mcp:trade-secrets` scope and where the organisation allows it, list the register entries the user can open by reference, title, status and dates, without entry content. Where the organisation does not have the register, explain how to add it.
 
-Public web and patent search providers receive query terms, which can reveal unpublished inventions. General terms may be enough. You can specify which confidential details to share and with which provider. If you request an independent search during an agent workflow, its findings should be presented separately.
+Lightbringer provides tools for searching published patents. Using other web or patent search services sends query terms directly to those services, where Lightbringer cannot control their confidentiality. Those terms may reveal an unpublished invention.
+
+General technical terms can reduce disclosure risk. When it is unclear which confidential details may be shared with an outside service, the assistant should explain what the service would receive and clarify the intended scope.
+
+An independent search may duplicate work already underway in a Lightbringer agent workflow. Findings from separate searches should be distinguishable from the workflow result.
 
 MCP startup guidance supplies service-wide rules and entry points. The [navigation skill](skills/lightbringer-navigation/SKILL.md) adds contextual orientation and a general patent-process reference without replacing specialist requirements or confirming live capability availability. Tool descriptions define individual operations. Live capture guides own the interview, readiness and creation schema; skills coordinate evidence, decisions and handoffs. MCP prompts are optional task starters, including explicit requests to capture and save. Natural-language requests do not require selecting a prompt. Reading or making a targeted update to a saved record does not require restarting capture.
 
