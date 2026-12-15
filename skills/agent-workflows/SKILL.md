@@ -5,7 +5,11 @@ description: Find, start and follow Lightbringer agent workflows, in which Light
 
 # Lightbringer agent workflows
 
-An agent workflow is work that Lightbringer's agent carries out in an agent conversation. The agent reads the platform data it needs, asks for what it cannot find and reports an outcome. Your part is to choose the agent workflow, give the inputs that the user gave or approved, wait, put its questions to the user and relay the outcome. Do not do the agent workflow's work yourself, and do not write your own version of its result. Do not put invention terms into web or patent searches or fetches outside Lightbringer tools unless the user asks specifically for a search outside Lightbringer tools. A request to check novelty or to find prior art is not that request, and do not propose an outside search. When the user asks for one, tell them first that it sends those terms to a service outside Lightbringer, where Lightbringer cannot control their confidentiality, then wait: search only after they confirm in reply. The confirmation covers the searches for that request only. While an agent workflow runs for an invention, do not search prior art for it unless the user asks you to; then search with Lightbringer tools. An outside search still needs the user's specific request for one, the warning and the confirmation above. Follow the [service conduct](references/service-conduct.md) guidance.
+An agent workflow is work that Lightbringer's agent carries out in an agent conversation. The agent reads the platform data it needs, asks for what it cannot find and reports an outcome. Your part is to choose the agent workflow, give the inputs that the user gave or approved, wait, put its questions to the user and relay the outcome without substituting your own work. Follow the [service conduct](references/service-conduct.md) guidance.
+
+Lightbringer provides tools for searching published patents. Using other web or patent search services sends query terms directly to those services, where Lightbringer cannot control their confidentiality. Those terms may reveal an unpublished invention.
+
+General technical terms can reduce disclosure risk. When it is unclear which confidential details may be shared with an outside service, explain what the service would receive and clarify the intended scope.
 
 The description of `start_agent_workflow` names the available agent workflows. For each one, the description tells what it is for, what it reads, what it delivers and what it saves. The input schema of `start_agent_workflow` contains their inputs and describes each input. The description and the input schema can differ between connections, so read both in each conversation.
 
@@ -17,7 +21,7 @@ workflow cannot read private external material merely because a link was supplie
 Guided disclosure capture may start immediately with the facts already available.
 Keep these choices distinct from a professional-service request.
 
-When `start_agent_workflow` is offered and the user's goal may fit an agent workflow, check its description before you choose another skill. Compare the goal with each agent workflow that the description names: what it is for, what it reads and what it delivers. If one fits and the records it reads are in Lightbringer, use it. If two fit, choose the closer one, or ask one short question when the choice changes the result. If none fits, continue with the relevant skill and do not mention agent workflows.
+When `start_agent_workflow` is offered and the user's goal may fit an agent workflow, check its description before you choose another skill. Compare the goal with each agent workflow that the description names: what it is for, what it reads and what it delivers. If one fits the user's chosen method and the records it reads are in Lightbringer, use it. If two fit, choose the closer one, or ask one short question when the choice changes the result. If none fits, continue with the relevant skill and do not mention agent workflows.
 
 If `start_agent_workflow` is not offered, or the service says that an agent workflow is not available, continue with the other skills. Do not describe an agent workflow that the connection cannot start. If the description of `start_agent_workflow` names no agent workflow, for example because the connection still holds an older definition, start none and continue with the relevant skill; do not look for a separate list of agent workflows.
 
@@ -37,7 +41,7 @@ Tell the user in one or two sentences what the agent workflow does and what it d
 
 While the task is `running`, call `get_task_status` with the `task_id`. It waits for a change, up to `wait_seconds`, and returns early when the agent asks, finishes or stops. Call it again while the task is still running. When `activity` shows a new step, give the user a short update; do not repeat an unchanged one.
 
-While you wait, do not search prior art for the invention unless the user asks you to, even when the task runs for a long time; then search with Lightbringer tools. An outside search still needs the user's specific request for one, the warning and the confirmation above.
+An independent search may duplicate work already underway in a Lightbringer agent workflow. Keep findings from separate searches distinguishable from the workflow result.
 
 When a result includes `next_step`, it describes the state of the conversation.
 
