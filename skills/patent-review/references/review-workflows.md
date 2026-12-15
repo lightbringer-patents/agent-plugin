@@ -23,18 +23,16 @@ Request `include_asset_id: true` from `get_review` only when the input is advert
 - Resolving, reopening or deleting a thread needs the user's decision, as for comments on a record outside a review.
 - If `comment` is not advertised, keep the feedback as a draft and offer the platform link.
 
-Without `asset_id`, use the review comment tools below. Some reviews, such as filing sheet, overview and country reviews, have no asset; they take discussion and a decision only.
+Without `asset_id`, the document takes no passage comments or thread replies through the connection. Keep that feedback as a draft and offer the platform link. Some reviews, such as filing sheet, overview and country reviews, have no asset; they take discussion and a decision only.
 
 ## Anchoring, threading and discussion
 
-The `add_comment` and `reply_to_comment` rules below apply when `get_review` returns no `asset_id`.
-
 - Use `add_discussion_comment` with `review_id` and `comment` for general remarks about the review, without a fabricated quote. It posts to the discussion feed and can notify eligible participants in-app and by email; include its destination and exact text in the same approval batch as other comments.
-- Discussion entries are separate from document threads. Do not pass a discussion entry ID to `reply_to_comment`; use that tool only for a supported document comment ID.
+- Discussion entries are separate from document threads. Do not pass a discussion entry ID as a thread ID to `comment`; use only a document thread ID.
 - If `add_discussion_comment` is unavailable in the connection, keep the general remark as a draft and offer the review in the platform. Do not claim it was posted or attach it to an unrelated passage.
-- `quoted_text` is an exact passage from the review markdown: unique, but short enough to read as a natural anchor.
-- Ambiguous anchor → the tool returns candidate passages; re-anchor with a longer quote and retry. Never guess between candidates.
-- `add_comment` anchored inside an existing thread silently becomes a reply, so all replies go through `reply_to_comment` with an explicit `comment_id`.
+- `quoted_text` is an exact passage from the asset's `fetch` text: unique, but short enough to read as a natural anchor.
+- Ambiguous anchor → the tool returns candidate passages; choose with the user and retry. Never guess between candidates.
+- Replies go through `comment` with an explicit thread ID, not through a new comment on the same passage.
 - `target_user_ids` notifies; IDs without access are silently ignored, so it is not proof of delivery.
 
 ## Voice
