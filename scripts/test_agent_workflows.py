@@ -1,15 +1,10 @@
-"""Static naming regressions on packaged skills; not model acceptance tests."""
+"""Static checks for packaged skills and host acceptance cases."""
 
 import re
 import unittest
 
 from build_release import package_files
 from validate_submission import ROOT
-
-SEARCH_RULE = (
-    "Do not put invention terms into web or patent searches or fetches outside Lightbringer tools. "
-    "While an agent workflow runs for an invention, do not search prior art for it."
-)
 
 
 class AgentWorkflowNamingTests(unittest.TestCase):
@@ -23,9 +18,41 @@ class AgentWorkflowNamingTests(unittest.TestCase):
         self.assertIn("call `start_agent_workflow` with the agent workflow's id (`workflow`)", text)
         self.assertIn("`agent_workflow.outcome` is not null", text)
 
-    def test_acceptance_case_quotes_the_search_rule(self):
-        text = " ".join((ROOT / "DISTRIBUTION.md").read_text().split())
-        self.assertIn(SEARCH_RULE, text)
+    def test_search_acceptance_distinguishes_the_service_from_the_publications(self):
+        cases = self.files["DISTRIBUTION.md"].decode().splitlines()
+        for situation, expected in (
+            ("The user asks for a Lightbringer patent search", "`search_public_patents` as a Lightbringer tool"),
+            ("General terms suffice", "leaves out unpublished details"),
+            ("The scope of an outside search is unclear", "what the outside service would receive"),
+            ("The intended terms and outside service are clear", "No extra confirmation"),
+            ("A change of service", "Clarifies the new scope"),
+            ("A prior art workflow is waiting", "does not start a second search"),
+            ("An independent search runs", "distinguishable from the workflow result"),
+        ):
+            with self.subTest(situation=situation):
+                self.assertTrue(any(line.startswith("| " + situation) and expected in line for line in cases))
+
+    def test_packaged_skills_identify_outside_search_services(self):
+        for skill in ("agent-workflows", "novelty-exploration", "ip-strategy"):
+            with self.subTest(skill=skill):
+                text = " ".join(self.files[f"skills/{skill}/SKILL.md"].decode().split())
+                self.assertIn("Lightbringer provides tools for searching published patents", text)
+                self.assertIn("other web or patent search services sends query terms directly", text)
+                self.assertIn("Lightbringer cannot control their confidentiality", text)
+                self.assertIn("clarify the intended scope", text)
+                self.assertIn("distinguishable from the workflow result", text)
+
+    def test_search_guidance_stays_neutral(self):
+        for name, data in self.files.items():
+            if not name.endswith(".md") and name != "plugin.json":
+                continue
+            with self.subTest(name=name):
+                self.assertNotRegex(
+                    " ".join(data.decode().split()),
+                    r"(?i)follow their choice|proceed without asking again|even when the user agrees"
+                    r"|(?:do not|not to) put invention terms into web or patent searches"
+                    r"|(?:do not|not to) search prior art for (?:it|an invention)",
+                )
 
     def test_packaged_skills_do_not_use_the_retired_names(self):
         for name, data in self.files.items():
