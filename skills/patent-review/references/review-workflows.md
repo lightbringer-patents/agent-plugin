@@ -25,6 +25,16 @@ Request `include_asset_id: true` from `get_review` only when the input is advert
 
 Without `asset_id`, the document takes no passage comments or thread replies through the connection. Keep that feedback as a draft and offer the platform link. Some reviews, such as filing sheet, overview and country reviews, have no asset; they take discussion and a decision only.
 
+## Files attached to a report or round
+
+A report, or the reports of a prosecution round, can have attached files that are part of the material, such as amended claims or replacement drawings. The asset's text does not contain them.
+
+- When the advertised `include_attachments` description covers reports and prosecution rounds, add `include_attachments: true` to the asset read. `attachments` then lists the files. A round's file names its `part`: `client_report` for the client report, `report` for the round's report.
+- Read each file that the request or the review instructions depend on with `get_attachment` and its `id`, when advertised. A file name or a download link is not the content.
+- If the inventory is unavailable, repeat the read without `include_attachments` and say that attached files could not be checked. An unavailable inventory is not an empty one.
+- Say which files were read and which were not. Do not state that claims or drawings are missing, or describe the material as complete, while a listed file is unread.
+- `comment` quotes the asset's `fetch` text, not a file. Put a remark about a file in the review discussion.
+
 ## Anchoring, threading and discussion
 
 - Use `add_discussion_comment` with `review_id` and `comment` for general remarks about the review, without a fabricated quote. It posts to the discussion feed and can notify eligible participants in-app and by email; include its destination and exact text in the same approval batch as other comments.

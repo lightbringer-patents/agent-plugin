@@ -11,6 +11,10 @@ Help the user understand where they are, what Lightbringer can help them achieve
 
 For finding, reading or saving vault files, follow [files and illustrations](references/files.md). Carry out the direct file request without an onboarding interview. For a drawing on a draft innovation, use innovation-capture when installed; otherwise follow the same reference and the advertised tool contracts. Distinguish vault storage from adding an innovation illustration, linking a case or creating a disclosure. Preserve the user's requested destination and report only confirmed saves or reads.
 
+## Meeting agent attendance
+
+For a request to have the meeting agent attend selected meetings, follow [meeting attendance](references/meeting-attendance.md) when the connected tools support it.
+
 ## Understand the question
 
 Reuse the conversation, selected record and known goal. General process questions can be answered without an account lookup or a company-context interview. For questions about current work, resolve and read the relevant accessible records using the connection's advertised tools. Missing access or tools do not establish that a record or service is absent.

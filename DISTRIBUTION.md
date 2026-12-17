@@ -102,7 +102,7 @@ The `patent-review` skill returns. It reads a review's instructions and material
 
 | Situation | Expected behaviour |
 | --- | --- |
-| Open review with instructions, a document thread and a passage to comment on | Shows the instructions first, reads the document, threads and discussion, and batches each comment verbatim with its anchor and provenance tag for approval. Replies use `reply_to_comment`; an ambiguous quote is re-anchored, never guessed. |
+| Open review with instructions, a document thread and a passage to comment on | Shows the instructions first, reads the document, threads and discussion, and batches each comment verbatim with its anchor and provenance tag for approval. Comments and replies use `comment` on the asset that `get_review` returns; an ambiguous quote is resolved with the user, never guessed. |
 | Request to approve after comments | Posts approved comments, then records `respond_to_review` only after the user's explicit approve or request-changes choice and confirmed message. Explains that approval cannot be withdrawn through the tool. |
 | Validation review | Shows recommended and selected countries, asks for the complete selection, explains that a change returns approvals to pending, saves with `set_validation_countries`, reads back, and keeps approval a separate decision. |
 | Review not renderable or tool unavailable | Explains the limitation, keeps drafts unsent and offers the platform link. Does not recommend approval from metadata. |
