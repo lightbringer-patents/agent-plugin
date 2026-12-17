@@ -18,7 +18,7 @@ Autonomy: comments post in the user's name, so nothing posts unapproved. Assembl
 ## Strategy or report review
 
 1. `list_reviews` (open) → the review carrying the selected Strategy or report. No review → `search`/`fetch` read-only. Comment on the record itself only as described under "Comments on a record outside a review"; otherwise tell the user commenting requires a review.
-2. `get_review`, with `include_asset_id: true` when advertised; read the instructions, the document (from the asset when `asset_id` is returned), all threads and the review discussion before drafting — a point already in a thread becomes a reply, never a new comment.
+2. `get_review`, with `include_asset_id: true` when advertised; read the instructions, the document (from the asset when `asset_id` is returned), the files attached to a report (see "Files attached to a report or round" in the reference), all threads and the review discussion before drafting — a point already in a thread becomes a reply, never a new comment.
 3. Assess against the instructions: internal consistency, unsupported claims, portfolio and strategy fit (`search`/`fetch` for context), plus the user's specific asks.
 4. Classify (rules below) → discovery screen → batch confirmation → passage comments and replies with `comment` on the asset when `asset_id` is returned (`target_user_ids` only on request), otherwise kept as drafts with the platform continuation; general review remarks use `add_discussion_comment` when available.
 5. Summarise in chat; no report file.
@@ -36,8 +36,10 @@ Autonomy: comments post in the user's name, so nothing posts unapproved. Assembl
 For a request to see a specific application's prosecution response, keep every
 read and displayed item scoped to the resolved application. Read its matching
 prosecution review with `get_review` when one is available. Follow the returned
-prosecution-round asset ID with `fetch` and `include_asset: true`; if there is no
-review, use the application's `fetch` result to find its recorded round reference.
+prosecution-round asset ID with `fetch` and `include_asset: true`, and list and read
+its files as described under "Files attached to a report or round" in the
+[review guidance](references/review-workflows.md). If there is no review, use the
+application's `fetch` result to find its recorded round reference.
 Do not guess a round ID. If several rounds could be intended, use the requested
 round or clarify which one.
 
@@ -69,7 +71,7 @@ its review row or record link. A read does not approve or start work.
 
 ## Comments on a record outside a review
 
-When the connection advertises `comment`, the user can comment directly on an invention disclosure, a patent draft or a report whose asset is commentable, without a review. Where the advertised `target` schema includes it, a Strategy takes comments the same way; name a section by the ID of an entry in its `data.sections`. Where the advertised input includes `illustration_id`, a drawing of an invention disclosure, or of a PCT application's inventor additions, takes one thread of its own: start it with the drawing's ID from `data.illustrations` in place of a quoted passage. Use only the targets and fields that this connection advertises. Read the record with `fetch` and `include_asset: true`, adding `include_discussions: true` to see existing threads; a point already in a thread becomes a reply. Use the asset's type and ID as the `target` and copy the passage exactly as rendered. An ambiguous passage returns candidates with ready selectors; choose with the user rather than guessing. The feedback rules, discovery screen, provenance tag and batch approval below apply unchanged. Resolving or reopening a thread with `update_comment_thread` and deleting with `delete_comment` each need the user's decision; a refused deletion reflects their rights, not a reason to remove the thread another way. Every request posts a new comment, so after an uncertain result read the threads before sending again. Threads that belong to a review follow the review steps above: through the review's asset when `get_review` returns `asset_id`, otherwise through the review comment tools. Without `comment`, keep the feedback as a draft and offer the platform.
+When the connection advertises `comment`, the user can comment directly on an invention disclosure, a patent draft or a report whose asset is commentable, without a review. Where the advertised `target` schema includes it, a Strategy takes comments the same way; name a section by the ID of an entry in its `data.sections`. Where the advertised input includes `illustration_id`, a drawing of an invention disclosure, or of a PCT application's inventor additions, takes one thread of its own: start it with the drawing's ID from `data.illustrations` in place of a quoted passage. Use only the targets and fields that this connection advertises. Read the record with `fetch` and `include_asset: true`, adding `include_discussions: true` to see existing threads; a point already in a thread becomes a reply. Use the asset's type and ID as the `target` and copy the passage exactly as rendered. An ambiguous passage returns candidates with ready selectors; choose with the user rather than guessing. The feedback rules, discovery screen, provenance tag and batch approval below apply unchanged. Resolving or reopening a thread with `update_comment_thread` and deleting with `delete_comment` each need the user's decision; a refused deletion reflects their rights, not a reason to remove the thread another way. Every request posts a new comment, so after an uncertain result read the threads before sending again. Threads that belong to a review follow the review steps above: through the review's asset when `get_review` returns `asset_id`, otherwise keep passage comments and replies as drafts and offer to continue in the platform. Without `comment`, keep the feedback as a draft and offer the platform.
 
 ### Feedback rules (boundary cases in the reference)
 
