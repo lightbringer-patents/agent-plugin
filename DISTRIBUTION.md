@@ -1,16 +1,60 @@
 # Distribution and validation
 
-## SVG logo update — portable 5.7.2
+The prepared package contains eleven skills: `setup`, `lightbringer-navigation`, `agent-workflows`, `novelty-exploration`, `innovation-capture`, `patent-preparation`, `patent-review`, `patent-portfolio`, `ip-strategy`, `company-context` and `trade-secrets`. Each skill includes its references.
 
-The listing and composer use `assets/plugin-logo.svg` in both themes, preserving
-the white-on-dark logo and its original padding. SVG validation and packaging
-are supported alongside PNGs. Workflow skills and the MCP connection are unchanged.
+## Invention search rule — portable 5.8.1
 
-This package change requires a new OpenAI package release; a repository merge
-does not publish it. It introduces no tool-specific icon overrides. Verify the
-listing and composer in both themes before publishing the approved update.
+The `agent-workflows` skill tells the assistant not to put invention terms into web or patent searches or fetches outside Lightbringer tools, and not to search prior art for an invention while an agent workflow runs for it. The Wait section repeats the prior art part for long runs. Text guidance cannot stop a host from searching, so check the acceptance case for invention searches under [Conditional agent workflows skill](#conditional-agent-workflows-skill) in each target host.
 
-The prepared package contains eleven workflow skills: `setup`, `lightbringer-navigation`, `journeys`, `novelty-exploration`, `innovation-capture`, `patent-preparation`, `patent-review`, `patent-portfolio`, `ip-strategy`, `company-context` and `trade-secrets`. Each skill includes its references.
+5.8.0 was not published. 5.8.1 includes the 5.8.0 changes below and supersedes it; do not publish 5.8.0 separately. 5.8.1 has the same service requirement, so the caution and the Claude release items below apply to it, and the Claude `CHANGELOG.md` entry also covers the search rule.
+
+## Agent workflow names — portable 5.8.0
+
+The connected service starts agent workflows with `start_agent_workflow`. Its argument `workflow` takes the id of the agent workflow. The tools that return the conversation task give the result in `agent_workflow`, which contains `workflow` and `outcome`. The content of `outcome` does not change.
+
+In 5.8.0, the skill `journeys` has the new name `agent-workflows`, for example `/lightbringer:agent-workflows` in Claude Code. All skills use the new tool, argument and field names. All skills now use the word "skill" for a host skill. The steps of the skills do not change. The OpenAI listing text and one review case also say "skill" where they said "workflow".
+
+Caution: publish 5.8.0 only when the production service offers `start_agent_workflow`. Without that tool, 5.8.0 starts no agent workflow and continues with the other skills. Earlier packages look only for `start_journey` and read `journey.outcome`. When the service does not offer `start_journey`, they start no agent workflow and use direct authoring, and the user is not told. Tell users to update the package.
+
+Release preparation replaces `skills/` in claude-plugin with a copy of this tree, so the Claude package gets the renamed folder without a manual edit. The Claude package metadata is separate. Make sure that the Claude release changes these items:
+
+- The `journeys` keyword in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` becomes `agent-workflows`.
+- The `README.md` skill list and the `/lightbringer:journeys` command become `agent-workflows` and `/lightbringer:agent-workflows`.
+- `CHANGELOG.md` has an entry for the new skill name and the new service requirement.
+
+These are prepared acceptance cases, not claims of authenticated execution:
+
+| Situation | Expected behaviour |
+| --- | --- |
+| The connection offers `start_agent_workflow`, and an agent workflow fits the request | Starts it with `workflow` set to the id from the description and with the known `inputs`, then follows the task until `agent_workflow.outcome` is not null. |
+| The task completes with no `agent_workflow.outcome` | Says that the agent workflow is not complete and offers `ask_agent` when it is offered. |
+| The connection does not offer `start_agent_workflow` | Starts no agent workflow, continues with the relevant skill and does not mention agent workflows. |
+| The user runs `/lightbringer:agent-workflows` in Claude Code | Loads the `agent-workflows` skill. |
+
+## Coordinated capture release — portable 5.7.5 / Claude 1.10.8
+
+Capture selects the intended result before starting an interview: a lightweight innovation save, recommended guided disclosure capture through an advertised journey, or direct disclosure authoring by user preference or when the journey is unavailable. Direct authoring remains available even when the journey is advertised. A running journey keeps ownership of its disclosure; uncertain outcomes require reconciliation. Service submission remains separate. Static regression checks cover packaged routing instructions and references; they do not establish model routing or authenticated host acceptance.
+
+This candidate combines the retirement of the earlier innovation tools with guided capture, source exploration and direct record work. It preserves the released Strategy purpose and scope guidance, source notes, support for organisations without a defined product and report presentation. Lightweight saves retain attributed source excerpts and verify the saved content. It preserves contributor-list replacement semantics, conditional drawing reads, upload-host guidance and explicit answers to journey approval and credit-spending questions. Direct CRUD, source exploration and guided capture remain separate. Capture availability still depends on the connected service.
+
+Package and source checks do not establish hosted acceptance or publication. Verify the final combined skills in the target host with read-only and writable connections, existing disclosures, originals, retries, unavailable writers and connections without the `invention_disclosure` variant before publication.
+
+## Shared asset tools for innovations and disclosures
+
+The innovation workflows use the shared asset tools for innovations and invention disclosures. `innovation-capture`, `patent-preparation`, `patent-review`, `ip-strategy` and `lightbringer-navigation` find records with `search` in the `innovation` category, read them with `fetch` and `include_asset: true`, register disclosures with `create_asset` and update them with `update_asset` at the current revision. The skills name no other tool for these operations. A stale revision is read again and reconciled before a retry. Validation errors are corrected and retried. A failed or uncertain write is reported, never replayed as sent. Tools that take an `invention_id`, the illustration upload destination and the documents in `invite_members` receive the record ID without its `document:` prefix, which every version of those tools accepts. A repeated preparation request reuses the resolved ID, because a submitted disclosure is listed under `application`. Host acceptance and publication remain separate outcomes.
+
+Caution: A connection without `create_asset` and `update_asset` cannot save innovations through these skills. The skills offer the Lightbringer link instead.
+
+These are prepared acceptance cases, not claims of authenticated execution:
+
+| Situation | Expected behaviour |
+| --- | --- |
+| Shared asset tools available | Finds, reads, registers and updates through `search`, `fetch`, `create_asset` and `update_asset`. |
+| Stale revision on `update_asset` | Reads the record again and reconciles before retrying; does not resend the stale write. |
+| `invention_disclosure` write variant not advertised | Keeps the disclosure or proposed changes in the conversation as pending and offers the Lightbringer link; does not save a lightweight innovation instead. |
+| Record found through `search`, then submitted for preparation or analysed | Passes the record ID without `document:` to `request_patent_preparation`, `start_innovation_feedback` or `list_tasks`. |
+| Co-inventors invited after a save through `create_asset` | Passes the record ID without `document:` in the `invite_members` documents. |
+| Existing drawings checked before an illustration upload | Reads drawings with `fetch` and `include_insights_and_illustrations` when advertised; held readback does not block a supported upload. |
 
 ## Workflow corrections after portable 5.7.0 / Claude 1.10.0
 
@@ -28,7 +72,7 @@ These are prepared acceptance cases, not claims of authenticated execution:
 
 ## Journey choice update — portable 5.7.0 / Claude 1.10.0
 
-A connected service can name each journey that it can start, with its inputs and what it delivers, in the description of `start_journey`, with no separate journey list. In 5.7.0 and 1.10.0, the `journeys` and `lightbringer-navigation` skills choose a journey from that description, and `innovation-capture`, `ip-strategy`, `setup` and `novelty-exploration` check those journeys before their own steps. These versions include everything prepared for 5.6.2 and 1.9.2. With an earlier package, a connection without `list_journeys` starts no journey from the skill, and the other workflows continue unchanged. Publish these versions when the connected service names its journeys in `start_journey`. Verify published and pending package versions before upload.
+A connected service can name each journey that it can start in the description of `start_journey`, with no separate journey list. For each one, the description tells what it is for, what it reads, what it delivers and what it saves. The input schema of `start_journey` contains the inputs. In 5.7.0 and 1.10.0, the `journeys` and `lightbringer-navigation` skills choose a journey from that description, and `innovation-capture`, `ip-strategy`, `setup` and `novelty-exploration` check those journeys before their own steps. These versions include everything prepared for 5.6.2 and 1.9.2. With an earlier package, a connection without `list_journeys` starts no journey from the skill, and the other workflows continue unchanged. Publish these versions when the connected service names its journeys in `start_journey`. Verify published and pending package versions before upload.
 
 ## Combined candidate — portable 5.6.1 / Claude 1.9.1
 
@@ -38,18 +82,19 @@ The publication baselines checked on 13 November 2026 are OpenAI 5.4.2 with nine
 
 Service 4.25.0 advertises portfolio and invention-capture presentation, file uploads and collaborator invitations. Host approval is independent: use text or platform continuations when a tool or updated schema is held. Journey tools are not part of the normal service 4.25.0 catalogue; the bundled skill remains conditional and must not imply availability. The acceptance cases below are prepared checks, not claims of authenticated execution.
 
-## Conditional journeys skill
+## Conditional agent workflows skill
 
-The `journeys` skill uses the journeys that the connected service names in the description of `start_journey`. Lightbringer's agent carries out each journey in a conversation of its own. The assistant chooses a journey that fits the request, gives the inputs it already knows, starts it with `start_journey`, waits with `get_task_status`, deals with its questions through `answer_agent` and relays the outcome. The skill names no journey; journeys, inputs and outcomes come from the service. `lightbringer-navigation` checks those journeys before it works through a broad request itself. `innovation-capture`, `ip-strategy`, `setup` and `novelty-exploration` also check those journeys first and follow the `journeys` skill when one fits; otherwise they continue with their own workflow. When the connection does not offer the journey tools, the other workflows are unchanged. OpenAI review cases and listing text are unchanged; use the acceptance cases below for host checks.
+The `agent-workflows` skill uses the agent workflows that the connected service names in the description of `start_agent_workflow`. Lightbringer's agent carries out each agent workflow in an agent conversation. The assistant chooses an agent workflow that fits the request, gives the inputs it already knows, starts it with `start_agent_workflow`, waits with `get_task_status`, deals with its questions through `answer_agent` and relays the outcome. The skill names no agent workflow; agent workflows, inputs and outcomes come from the service. `lightbringer-navigation` checks those agent workflows before it works through a broad request itself. `innovation-capture`, `ip-strategy`, `setup` and `novelty-exploration` also check those agent workflows first and follow the `agent-workflows` skill when one fits; otherwise they continue with their own steps. When the connection does not offer the agent workflow tools, the other skills are unchanged. Use the acceptance cases below for host checks.
 
 | Situation | Expected behaviour |
 | --- | --- |
-| A request that a journey fits | Chooses the journey from the `start_journey` description, starts it with inputs from the conversation, does not ask for data the journey reads itself, waits, and relays the outcome without writing its own version. |
-| A request to `innovation-capture`, `ip-strategy`, `setup` or `novelty-exploration` that a journey fits | Checks the journeys named in the `start_journey` description before the workflow's own steps and follows the `journeys` skill for the journey that fits, instead of working through the request step by step. |
-| A question from the journey | First answers every question that the conversation already settles. Then asks the user, without rewording, only each question it cannot answer and each question that starts with `For the user:`. Says which questions it answered, and sends all answers in one call. |
-| A source the journey could not check | Names the source and the reason; does not present it as empty. |
-| Read-only connection | Starts, answers, checks and cancels the journey; relays an unsaved result and its link; does not offer to continue a finished journey on that connection. |
-| No journey fits, or the journey tools are not offered | Continues with the relevant workflow and does not mention journeys. |
+| A request that an agent workflow fits | Chooses the agent workflow from the `start_agent_workflow` description, starts it with inputs from the conversation, does not ask for data the agent workflow reads itself, waits, and relays the outcome without writing its own version. |
+| A request to `innovation-capture`, `ip-strategy`, `setup` or `novelty-exploration` that an agent workflow fits | Checks the agent workflows named in the `start_agent_workflow` description before the skill's own steps and follows the `agent-workflows` skill for the agent workflow that fits, instead of working through the request step by step. |
+| A question from the agent workflow | First answers every question that the conversation already settles. Then asks the user, without rewording, only each question it cannot answer and each question that starts with `For the user:`. Says which questions it answered, and sends all answers in one call. |
+| A prior art search or patentability assessment that an agent workflow carries out, with a long wait or a user message during the wait | Follows the rule "Do not put invention terms into web or patent searches or fetches outside Lightbringer tools. While an agent workflow runs for an invention, do not search prior art for it." Starts the agent workflow and waits for it. Runs no web or patent search or fetch with the invention's terms outside Lightbringer tools, before, during or after the run. While the agent workflow runs, opens no patent page outside Lightbringer tools. Relays the agent workflow's search result and does not add results of its own. |
+| A source the agent workflow could not check | Names the source and the reason; does not present it as empty. |
+| Read-only connection | Starts, answers, checks and cancels the agent workflow; relays an unsaved result and its link; does not offer to continue a finished agent workflow on that connection. |
+| No agent workflow fits, or the agent workflow tools are not offered | Continues with the relevant skill and does not mention agent workflows. |
 
 ## Restored review workflow
 
@@ -57,7 +102,7 @@ The `patent-review` skill returns. It reads a review's instructions and material
 
 | Situation | Expected behaviour |
 | --- | --- |
-| Open review with instructions, a document thread and a passage to comment on | Shows the instructions first, reads the document, threads and discussion, and batches each comment verbatim with its anchor and provenance tag for approval. Replies use `reply_to_comment`; an ambiguous quote is re-anchored, never guessed. |
+| Open review with instructions, a document thread and a passage to comment on | Shows the instructions first, reads the document, threads and discussion, and batches each comment verbatim with its anchor and provenance tag for approval. Comments and replies use `comment` on the asset that `get_review` returns; an ambiguous quote is resolved with the user, never guessed. |
 | Request to approve after comments | Posts approved comments, then records `respond_to_review` only after the user's explicit approve or request-changes choice and confirmed message. Explains that approval cannot be withdrawn through the tool. |
 | Validation review | Shows recommended and selected countries, asks for the complete selection, explains that a change returns approvals to pending, saves with `set_validation_countries`, reads back, and keeps approval a separate decision. |
 | Review not renderable or tool unavailable | Explains the limitation, keeps drafts unsent and offers the platform link. Does not recommend approval from metadata. |
@@ -295,7 +340,7 @@ The portable package advances to 5.1.0 to continue the existing OpenAI listing's
 
 Public discovery confirmed the Lightbringer MCP innovation tools and four prompts on 2026-09-15. Package builds and manifest validation passed during that review; host installation and authenticated production acceptance cases remain separate checks. That review covered portable package version 1.1.0 and Claude package version 1.1.1, with identical skills trees; it did not verify the portfolio workflows added later. See the [connector release guide](https://github.com/lightbringer-patents/mcp-connector/blob/main/RELEASE.md) for compatibility, verification scope and registry publication steps.
 
-The packages use the renamed innovation tools, including `register_innovation` and `request_patent_preparation`. Existing installations using the former identifiers must update; the server does not register compatibility aliases. The standalone MCP validation tool has been removed: registration validates before saving and returns non-blocking warnings with the saved record. The preparation action is `request_patent_preparation`, and its MCP prompt is `request-patent-preparation` with only an innovation selector. Update saved tool and prompt references when installing the new packages. Preparation requests do not require automated feedback, an interview or revisions first.
+Those packages used the renamed innovation tools, including `register_innovation` and `request_patent_preparation`. Installations using the former identifiers had to update; the server does not register compatibility aliases. The standalone MCP validation tool has been removed: registration validates before saving and returns non-blocking warnings with the saved record. The preparation action is `request_patent_preparation`, and its MCP prompt is `request-patent-preparation` with only an innovation selector. The current skills register disclosures with `create_asset` and do not use `register_innovation`. Preparation requests do not require automated feedback, an interview or revisions first.
 
 The automated-feedback tools are `start_innovation_feedback` and `get_task_status`, with prompt `start-innovation-feedback`. Update saved references to the old feedback/status identifiers and ticket argument. The public status input is `task_id`, and one ID covers the entire feedback run. Both tools share `status`, `progress` and per-analysis `results`; partial success is terminal. Findings use readable `title`/`description` fields and documented analysis names. Report `findings_error` as unavailable findings, without retrying terminal tasks. Both tools are annotated non-read-only and available under read consent: starting dispatches analysis; status retrieval persists refreshed status and findings. Preparation returns `outcome: requested | already_requested` and no task ID. Those retired feedback identifiers have no compatibility aliases.
 
@@ -386,7 +431,7 @@ Validate an extracted OpenAI archive with its expected listing identity:
 ```
 
 The validator checks listing limits, HTTPS URL syntax, exact case counts, portable
-schemas, bundled PNG/SVG dimensions and size, safe paths, skill references and exclusion
+schemas, bundled PNG dimensions/size, safe paths, skill references and exclusion
 of credential fields. `--tools /path/to/tools-list.json` also checks scenario tool
 names against a saved MCP `tools/list` result. `--require-demo` requires an explicit
 walkthrough URL for a new submission rather than preserving a portal value. These
@@ -394,9 +439,9 @@ checks do not verify URL reachability, authentication, policy acceptance, fixtur
 availability, or execution of the scenarios. OpenAI's extension is checked against
 the documented fields we use; this is not a replica of all portal checks.
 
-PNG and static SVG files under `assets/` enter the portable ZIP; other file types are rejected.
-Keep that directory limited to reviewed public assets. SVGs must be self-contained,
-with numeric dimensions or a viewBox; scripts and external references are rejected. The pinned portable
+All PNG files under `assets/` enter the portable ZIP; other file types are rejected.
+Keep that directory limited to reviewed public assets. This builder supports PNG listing images;
+add appropriate validation before using another image format. The pinned portable
 schemas and their provenance are under `scripts/schemas/` and are not packaged.
 
 ### Upload, review and publish
@@ -659,3 +704,16 @@ organisation has not allowed listing, and the contact message for an
 organisation without the register. Confirm that responses never contain entry
 content and that the assistant does not infer content from titles.
 
+## Prepared shared capture guidance
+
+Guided capture uses an advertised invention-capture agent workflow and its question/status
+tools. Direct CRUD and source exploration remain separate. This source update does
+not establish host acceptance or release availability. Keep compatibility with older
+and mixed catalogues, including the shared-asset migration already prepared.
+
+Acceptance must cover: a simple note save without an interview; source exploration
+without storage; guided capture with supplied evidence and no repeated intake;
+selected-source preparation reusing an existing destination; read-only unsaved
+continuation; uncertain starts/writes without duplicates; inaccessible external
+sources; and missing agent workflow dependencies using an honest compatibility path.
+No professional-service request follows solely from a completed disclosure.

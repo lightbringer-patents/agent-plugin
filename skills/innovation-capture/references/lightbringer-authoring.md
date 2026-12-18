@@ -1,6 +1,6 @@
 # Innovation evidence and authoring
 
-For structured invention-disclosure capture, retrieve `get_innovation_template`. Lightweight innovation capture follows the advertised shared asset schema and the main skill instead. Its current guide owns the interview, readiness, document structure, schema and field constraints. Follow the main skill for matching records, registration, updates and optional feedback. This reference adds evidence-mapping practices for source exploration; it does not define a second payload schema.
+For structured invention-disclosure capture, retrieve `get_innovation_template`. The template’s current guide owns the disclosure interview, readiness, document structure, schema and field constraints. Lightweight innovation capture follows the advertised shared asset schema and [direct workflow](direct-workflow.md) instead. Read that workflow for matching records, registration, updates and optional feedback. This reference adds evidence-mapping practices for source exploration; it does not define a second payload schema.
 
 ## Map sources to a supported account
 
@@ -10,7 +10,7 @@ For structured invention-disclosure capture, retrieve `get_innovation_template`.
 
 **Depth and alternatives.** Look for configurations, embodiments, parameter ranges, failure handling, prototype results and alternatives considered. Distinguish implemented or measured behaviour from proposals. Resolve detail from the authorised sources before asking the inventor to supply it again.
 
-**Known prior work.** Use concrete references from supplied material, saved records or authorised research. Explain what they establish and what remains unassessed. Generic descriptions of “existing systems” are not evidence of prior art, novelty or freedom to operate.
+**Known prior work.** Use concrete references from supplied material, saved records or research with Lightbringer tools. Explain what they establish and what remains unassessed. Generic descriptions of “existing systems” are not evidence of prior art, novelty or freedom to operate.
 
 **Visual evidence.** Suggest a concrete drawing and what it should show when it would clarify the mechanism. Match the format to the subject, such as a sequence diagram, cross-section or reaction scheme. A drawing suggestion is not an uploaded image. For an authorised upload, follow [files and illustrations](files.md) to add it to the selected draft innovation or explain the remaining manual step.
 

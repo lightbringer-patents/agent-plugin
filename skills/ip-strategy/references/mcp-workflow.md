@@ -49,14 +49,14 @@ Discover the tools and schemas in the current connection before offering actions
 | Company context | `get_company_context`; `get_company_context_template` for material capture gaps; `whoami` when account identity needs verification | Use supplied context and explain missing reads. Identity, country and website do not establish company type or filing jurisdiction. Saving shared context separately requires `update_company_context`, explicit intent, write consent, moderator rights and the latest revision. |
 | Read or assess a Strategy | The available structured read/discovery path above | Explain lookup limits without claiming no strategies exist. Reading does not depend on the capture guide or management rights. |
 | New capture | `get_strategy_template` | The guide requires Strategy management rights even with read consent. If unavailable, continue discussion of supplied material without inventing a capture procedure or payload. |
-| Supporting evidence | `list_innovations`, `get_innovation`, `search`, `fetch`, as relevant to the brief | State source/access limits; do not require every source for every strategy or infer that absent results mean no IP exists. |
+| Supporting evidence | `search` and `fetch`, as relevant to the brief | State source/access limits; do not require every source for every strategy or infer that absent results mean no IP exists. |
 | Save or revise | The chosen create/update path above; write consent and record permissions | Keep the proposed draft in the conversation and offer continuation in the platform. Do not promise a connector save or use a different write tool as a substitute. |
 | Publication | `set_strategy_publication` and explicit publication intent | A saved draft remains a draft. Do not claim monitoring context has been updated. |
 | Invite collaborators | `invite_members`, write consent and the right to both invite members and share documents; the Strategy must be published | Suggest the organisation's moderator or the Team settings in the application, as described in [inviting collaborators](inviting-collaborators.md). Inviting does not authorise publication. |
 
 Use supplied evidence and the shared brief from `get_company_context` for company background; use startup context or `whoami` for identity. Do not repeatedly fetch absent optional fields. Read application-region metadata through `search` and `fetch` for filing context, keeping recorded region, planned first filing and home country distinct. For a focused patent-text question, use the selected sections and pagination described in the `patent-portfolio` skill's portfolio retrieval guide; use unfiltered reads when family or part metadata is needed.
 
-Related skills are conditional handoffs, not prerequisites for strategy discussion: use the `innovation-capture` skill for separately authorised innovation capture or updates, the `patent-portfolio` skill for portfolio work or authorised imports, and the `patent-preparation` skill only for an explicit preparation request. If a related skill is not installed, use the available tool guidance; if its required tools are missing, explain the blocked action. A strategy save does not execute these workflows. Publication supplies context to existing competitor monitoring; no monitoring-configuration tool or skill is implied.
+Related skills are conditional handoffs, not prerequisites for strategy discussion: use the `innovation-capture` skill for separately authorised innovation capture or updates, the `patent-portfolio` skill for portfolio work or authorised imports, and the `patent-preparation` skill only for an explicit preparation request. If a related skill is not installed, use the available tool guidance; if its required tools are missing, explain the blocked action. A strategy save does not execute these skills. Publication supplies context to existing competitor monitoring; no monitoring-configuration tool or skill is implied.
 
 ## Resolve the intended record
 
@@ -100,7 +100,7 @@ If required tools or permissions are missing, explain the blocked action and ret
 
 Writing an action into Markdown does not execute it. Do not infer tools for strategy feedback, automated portfolio analysis, jurisdictional coverage assessments, professional-service milestones or monitoring configuration from a related tool name.
 
-When the user separately requests innovation registration, patent imports, filing preparation or formal review responses, use the appropriate installed workflow or the connected tool guidance. Keep strategy authorship, automated findings, professional work and actual record changes distinct in the result.
+When the user separately requests innovation registration, patent imports, filing preparation or formal review responses, use the appropriate installed skill or the connected tool guidance. Keep strategy authorship, automated findings, professional work and actual record changes distinct in the result.
 
 ## Company context
 

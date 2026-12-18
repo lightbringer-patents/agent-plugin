@@ -1,6 +1,6 @@
 ---
 name: company-context
-description: Establish, review and maintain the company background needed for Lightbringer work, including products, industry, customers, technology and business objectives. Use when company context is missing, stale or contradictory, or the user wants to save a shared company brief. Strategy decisions and patent actions remain separate workflows.
+description: Establish, review and maintain the company background needed for Lightbringer work, including products, industry, customers, technology and business objectives. Use when company context is missing, stale or contradictory, or the user wants to save a shared company brief. Strategy decisions and patent actions remain separate skills.
 ---
 
 # Company context
@@ -15,7 +15,7 @@ Treat signup-only notes, placeholders and unsupported public claims as incomplet
 
 ## Capture only what is needed
 
-Retrieve `get_company_context_template` for the current interview guidance, evidence handling and update schema. Follow that guide within the existing conversation. When called from IP strategy, fill the material company-context gaps and return to the strategy; do not require the user to start another workflow or complete an exhaustive questionnaire.
+Retrieve `get_company_context_template` for the current interview guidance, evidence handling and update schema. Follow that guide within the existing conversation. When called from IP strategy, fill the material company-context gaps and return to the strategy; do not require the user to start another skill or complete an exhaustive questionnaire.
 
 The guide owns interview themes and readiness. This skill owns selecting evidence, checking relevance and freshness, and handing the resulting context back to the user's task. A targeted correction does not require repeating the interview. Honour requests to work from supplied material without questions.
 

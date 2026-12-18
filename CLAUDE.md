@@ -20,5 +20,11 @@ release notes, logs, screenshots, and packaged artifacts. Draft PRs are public t
 - If disclosure is uncertain, omit the detail and resolve it privately with a
   maintainer. Report existing leaks privately; do not quote them in a public issue.
 
+## Skills
+
+Lightbringer maintains the skills outside this repository and publishes them in
+`skills/` with each package release. Leave `skills/` unchanged here; to suggest a
+change to a skill, open an issue.
+
 Read `README.md` for repository-specific work. Keep `AGENTS.md` and `CLAUDE.md`
 equivalent when updating this policy.

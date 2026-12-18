@@ -1,6 +1,6 @@
 # Patent process orientation
 
-Use this overview to explain the patent journey and locate a relevant next decision. It uses a Swedish first-application route as its baseline, with separate international branches. Many broad stages recur elsewhere, but routes, procedures, deadlines and outcomes vary. Do not infer the user's filing office from the organisation's home country or require a Swedish first filing.
+Use this overview to explain the patent process and locate a relevant next decision. It uses a Swedish first-application route as its baseline, with separate international branches. Many broad stages recur elsewhere, but routes, procedures, deadlines and outcomes vary. Do not infer the user's filing office from the organisation's home country or require a Swedish first filing.
 
 ## Customer-facing stages
 
@@ -31,4 +31,4 @@ Reference timelines illustrate stages and possible overlaps; they are not custom
 
 The process references above were consulted on 28 October 2026. Recheck applicable official guidance for jurisdiction-specific requirements and time-sensitive answers. A process explanation or automated observation does not determine this invention's patentability or freedom to operate.
 
-Search, assessment and drafting activities within professional preparation must not become invented entry conditions for requesting it. Readiness and actual blockers come from the selected workflow and current service guidance. For detailed work on an application, carry the record and question into an available application workflow, the review skill where appropriate, or the platform/team continuation in [workflow routes](workflow-routes.md). Do not restart preparation for a case already in progress.
+Search, assessment and drafting activities within professional preparation must not become invented entry conditions for requesting it. Readiness and actual blockers come from the selected skill and current service guidance. For detailed work on an application, carry the record and question into an available application skill, the review skill where appropriate, or the platform/team continuation in [skill routes](workflow-routes.md). Do not restart preparation for a case already in progress.
