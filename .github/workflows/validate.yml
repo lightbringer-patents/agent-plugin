@@ -22,13 +22,27 @@ jobs:
               echo "::error::Target dev for development. Only release branches can target main."
               exit 1
             fi
-          elif [[ "$GITHUB_BASE_REF" == dev && "$SAME_REPO" == true && "$GITHUB_HEAD_REF" == sync/main-* ]]; then
+            exit 0
+          fi
+
+          baseline=HEAD^1
+          if [[ "$GITHUB_BASE_REF" == dev && "$SAME_REPO" == true && "$GITHUB_HEAD_REF" == sync/main-* ]]; then
             git merge-base --is-ancestor origin/main HEAD^2
-            git diff --exit-code origin/main HEAD -- skills/
-          elif ! git diff --quiet HEAD^1 HEAD -- skills/; then
-            echo "::error::Lightbringer publishes skills/ with each package release. Leave it unchanged and open an issue to suggest a change."
+            baseline=origin/main
+          fi
+
+          if ! git diff --quiet "$baseline" HEAD -- skills/ assets/lightbringer-icon-{light,dark}.png antigravity-assets/logo-square.png; then
+            echo "::error::Keep bundled skills and release artwork unchanged. Open an issue to suggest a skill change."
             exit 1
           fi
+          for manifest in plugin.json .antigravity-plugin/plugin.json; do
+            expected=$(git show "$baseline:$manifest" | jq -er '.version')
+            actual=$(git show "HEAD:$manifest" | jq -er '.version')
+            if [[ "$actual" != "$expected" ]]; then
+              echo "::error::Keep package versions unchanged outside releases and syncs from main."
+              exit 1
+            fi
+          done
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
