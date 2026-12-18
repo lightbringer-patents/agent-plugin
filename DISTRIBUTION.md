@@ -7,8 +7,9 @@
 - Cut a `release/service-*` branch from the reviewed `dev` commit. Prepare the
   package, validate the archives and open a release pull request into `main`.
   Only maintainers' release branches in this repository can target `main`.
-- Use merge commits for both branches. Each pull request needs a passing
-  `validate` check and approval from another reviewer.
+- Both branches require a pull request, a passing `validate` check and a merge
+  commit. Peer approval is optional for `dev`. A pull request into `main`
+  requires approval from at least one other reviewer.
 - After release, create a `sync/main-*` branch from current `dev`, merge
   `main` into it and open a pull request back to `dev`. Preserve the exact
   released skills and any newer development work. Confirm that `main` is an
