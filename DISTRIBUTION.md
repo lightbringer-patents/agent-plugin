@@ -1,5 +1,22 @@
 # Distribution and validation
 
+## Branches and releases
+
+- Start changes from `dev` and target `dev` for review. Keep package versions,
+  bundled skills and release artwork unchanged in development pull requests.
+- Cut a `release/service-*` branch from the reviewed `dev` commit. Prepare the
+  package, validate the archives and open a release pull request into `main`.
+  Only maintainers' release branches in this repository can target `main`.
+- Both branches require a pull request, a passing `validate` check and a merge
+  commit. Peer approval is optional for `dev`. A pull request into `main`
+  requires approval from at least one other reviewer.
+- After release, create a `sync/main-*` branch from current `dev`, merge
+  `main` into it and open a pull request back to `dev`. Preserve the exact
+  released skills and any newer development work. Confirm that `main` is an
+  ancestor of `dev` before cutting the next release.
+
+Both branches are public. Host publication and verification are separate steps.
+
 The prepared package contains eleven skills: `setup`, `lightbringer-navigation`, `agent-workflows`, `novelty-exploration`, `innovation-capture`, `patent-preparation`, `patent-review`, `patent-portfolio`, `ip-strategy`, `company-context` and `trade-secrets`. Each skill includes its references.
 
 ## Invention search rule — portable 5.8.1

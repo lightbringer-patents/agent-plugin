@@ -2,7 +2,7 @@ name: Validate portable submission
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [dev, main]
 permissions:
   contents: read
 jobs:
@@ -10,18 +10,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Keep skills/ to release preparation
-        if: >-
-          github.event_name == 'pull_request' &&
-          !(startsWith(github.head_ref, 'release/service-') &&
-            github.event.pull_request.head.repo.full_name == github.repository)
-        # HEAD is the merge commit; its first parent is the current base, so the diff is this PR's change only.
+        with:
+          fetch-depth: 0
+      - name: Check release and integration branches
+        if: github.event_name == 'pull_request'
+        env:
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
-          git fetch --no-tags --depth=2 origin "$GITHUB_REF"
-          if git diff --name-only HEAD^1 HEAD -- skills | grep -q .; then
-            echo "::error::Lightbringer publishes skills/ with each package release. Leave it unchanged; open an issue to suggest a skill change."
+          if [[ "$GITHUB_BASE_REF" == main ]]; then
+            if [[ "$SAME_REPO" != true || "$GITHUB_HEAD_REF" != release/service-* ]]; then
+              echo "::error::Target dev for development. Only release branches can target main."
+              exit 1
+            fi
+            exit 0
+          fi
+
+          baseline=HEAD^1
+          if [[ "$GITHUB_BASE_REF" == dev && "$SAME_REPO" == true && "$GITHUB_HEAD_REF" == sync/main-* ]]; then
+            git merge-base --is-ancestor origin/main HEAD^2
+            baseline=origin/main
+          fi
+
+          if ! git diff --quiet "$baseline" HEAD -- skills/ assets/lightbringer-icon-{light,dark}.png antigravity-assets/logo-square.png; then
+            echo "::error::Keep bundled skills and release artwork unchanged. Open an issue to suggest a skill change."
             exit 1
           fi
+          for manifest in plugin.json .antigravity-plugin/plugin.json; do
+            expected=$(git show "$baseline:$manifest" | jq -er '.version')
+            actual=$(git show "HEAD:$manifest" | jq -er '.version')
+            if [[ "$actual" != "$expected" ]]; then
+              echo "::error::Keep package versions unchanged outside releases and syncs from main."
+              exit 1
+            fi
+          done
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

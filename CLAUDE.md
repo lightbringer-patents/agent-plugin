@@ -20,6 +20,12 @@ release notes, logs, screenshots, and packaged artifacts. Draft PRs are public t
 - If disclosure is uncertain, omit the detail and resolve it privately with a
   maintainer. Report existing leaks privately; do not quote them in a public issue.
 
+## Branches
+
+Start work from `dev` and open development pull requests against `dev`.
+Keep `main` for reviewed releases. Both branches are public.
+See [the release process](DISTRIBUTION.md#branches-and-releases).
+
 ## Skills
 
 Lightbringer maintains the skills outside this repository and publishes them in
