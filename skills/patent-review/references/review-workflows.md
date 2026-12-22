@@ -29,7 +29,7 @@ Without `asset_id`, the document takes no passage comments or thread replies thr
 
 A report, or the reports of a prosecution round, can have attached files that are part of the material, such as amended claims or replacement drawings. The asset's text does not contain them.
 
-- When the advertised `include_attachments` description covers reports and prosecution rounds, add `include_attachments: true` to the asset read. `attachments` then lists the files. A round's file names its `part`: `client_report` for the client report, `report` for the round's report.
+- When the advertised `include_attachments` description covers reports and prosecution rounds, add `include_attachments: true` to the asset read. `attachments` then lists the files. A round's file names its `part`: `client_report` for the client report, `report` for the agent worklog.
 - Read each file that the request or the review instructions depend on with `get_attachment` and its `id`, when advertised. A file name or a download link is not the content.
 - If the inventory is unavailable, repeat the read without `include_attachments` and say that attached files could not be checked. An unavailable inventory is not an empty one.
 - Say which files were read and which were not. Do not state that claims or drawings are missing, or describe the material as complete, while a listed file is unread.
