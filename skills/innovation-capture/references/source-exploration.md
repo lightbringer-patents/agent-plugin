@@ -56,7 +56,7 @@ First choose the intended result using the main capture skill. Saving mined idea
 
 ### Phase 5 — refine
 
-When innovation description refinement is part of the mandate, use `start_innovation_feedback` (focus `all`, with the record ID without its `document:` prefix); it is automated innovation description analysis, not a novelty search. Otherwise stop after registration/enrichment. If analysis is `queued` or `running`, poll `get_task_status` with its single `task_id` and author other innovation records meanwhile. Stop polling at `succeeded`, `partially_succeeded` or `failed`; preserve findings and report per-analysis errors. Apply fixes supported by harvested context via `update_asset` (whole-section overwrite — send complete replacement text). Information only the inventor has stays an honest gap. One pass; a second only after substantial rewrites.
+When innovation description refinement is part of the mandate, use `start_innovation_feedback` (focus `all`, with the record ID without its `document:` prefix); it is automated innovation description analysis, not a novelty search. Otherwise stop after registration/enrichment. If analysis is `queued` or `running`, poll `get_task_status` with its single `task_id` and author other innovation records meanwhile. Stop polling at `succeeded`, `partially_succeeded` or `failed`; preserve findings and report per-analysis errors. Apply fixes supported by harvested context via `update_asset` (send complete replacement text for each rewritten section, or `changes.textEdits` for small corrections when the tool lists it). Information only the inventor has stays an honest gap. One pass; a second only after substantial rewrites.
 
 ### Completion — registration and enrichment
 
